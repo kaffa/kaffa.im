@@ -237,9 +237,12 @@ article section.content p {
     text-indent: 2rem !important;
 }
 
+/* 列表项与脚注里的 p 是块级包裹，不是正文段落，不参与首行缩进，
+   否则松散列表（loose list）只有部分条目被包 p，缩进会参差不齐 */
 article section.content .box p,
 article section.content .notification p,
-article section.content td p {
+article section.content td p,
+article section.content li p {
     text-indent: 0 !important;
 }
 
