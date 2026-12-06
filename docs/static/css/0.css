@@ -680,3 +680,82 @@ footer.footer .footer-tags .footer-cat {
     white-space: nowrap;
     margin-right: 0.5rem;
 }
+
+/* 20261207 添加：收录站徽章行，官方明暗两套素材按当前主题切换 */
+.footer-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+/* 图标链接不参与全站文字链接的虚线下划线 */
+.footer-badges a {
+    border-bottom: none !important;
+    padding-bottom: 0;
+    margin-bottom: 0;
+}
+
+.footer-badges img {
+    height: 26px;
+    width: auto;
+}
+
+/* BlogFinder 只有黑字版 logo，垫白底小胶囊保证暗色下可读 */
+.footer-badges img.badge-chip {
+    height: 26px;
+    padding: 2px 6px;
+    background: #fff;
+    border-radius: 6px;
+}
+
+.footer-badges .badge-dark {
+    display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+    .footer-badges .badge-light {
+        display: none;
+    }
+
+    .footer-badges .badge-dark {
+        display: inline-block;
+    }
+}
+
+/* 手动切换的主题优先于系统偏好 */
+[data-theme=light] .footer-badges .badge-light,
+.theme-light .footer-badges .badge-light {
+    display: inline-block;
+}
+
+[data-theme=light] .footer-badges .badge-dark,
+.theme-light .footer-badges .badge-dark {
+    display: none;
+}
+
+[data-theme=dark] .footer-badges .badge-light,
+.theme-dark .footer-badges .badge-light {
+    display: none;
+}
+
+[data-theme=dark] .footer-badges .badge-dark,
+.theme-dark .footer-badges .badge-dark {
+    display: inline-block;
+}
+
+/* 博客圈未提供徽章素材，用品牌橙渐变胶囊代替文字链接 */
+.footer-badges a.badge-text {
+    display: inline-flex;
+    align-items: center;
+    height: 26px;
+    padding: 0 10px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #fb8c00, #ffb74d);
+    color: #fff !important;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+}
