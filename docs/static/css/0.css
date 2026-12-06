@@ -26,6 +26,7 @@
     --c-link: hsl(0, 0%, 0%);
     --c-link-bdb: hsl(0, 0%, 40%);
     --c-box-bg: hsl(0, 0%, 100%);
+    --c-box-inner-bg: hsl(0, 0%, 96%);
     --img-dxl: 0%;
     color-scheme: light;
 }
@@ -53,6 +54,7 @@
         --c-link: hsl(0, 0%, 100%);
         --c-link-bdb: hsl(0, 0%, 60%);
         --c-box-bg: hsl(0, 0%, 0%);
+        --c-box-inner-bg: hsl(0, 0%, 10%);
         --img-dxl: 100%;
         color-scheme: dark;
     }
@@ -81,6 +83,7 @@
     --c-link: hsl(0, 0%, 0%);
     --c-link-bdb: hsl(0, 0%, 40%);
     --c-box-bg: hsl(0, 0%, 100%);
+    --c-box-inner-bg: hsl(0, 0%, 96%);
     --img-dxl: 0%;
     color-scheme: light;
 }
@@ -107,6 +110,7 @@
     --c-link: hsl(0, 0%, 100%);
     --c-link-bdb: hsl(0, 0%, 60%);
     --c-box-bg: hsl(0, 0%, 0%);
+    --c-box-inner-bg: hsl(0, 0%, 10%);
     --img-dxl: 100%;
     color-scheme: dark;
 }
@@ -170,8 +174,12 @@ section.hero {
 article.box {
     background-color: var(--media-box-bg-color) !important;
 }
+/* 20261206 添加：首页动态卡片的内嵌气泡与外层卡片同在黑端，单独提亮避免背景不可见 */
+.box article.box {
+    background-color: var(--c-box-inner-bg) !important;
+}
 .article_tri {
-    background-color: var(--media-box-bg-color) !important;
+    background-color: var(--c-box-inner-bg) !important;
     clip-path: polygon(16px 10px, 26px 0, 36px 10px);
     height: 8px;
 }
