@@ -34,6 +34,19 @@
             href="https://kaffa.im/feed.xml"
             type="application/rss+xml" rel="alternate" title="Kaffa.im Full RSS Feed"/>
 
+
+    <script>
+        (function () {
+            var theme = null;
+            try {
+                theme = window.localStorage.getItem("bulma-theme");
+            } catch (e) {
+            }
+            if (theme === "dark" || theme === "light") {
+                document.documentElement.setAttribute("data-theme", theme);
+            }
+        })();
+    </script>
 </head>
 <body>
 <header>
@@ -138,6 +151,12 @@
                             </span>
                             <span>暗月</span>
                         </button>
+                        <button data-scheme="system" class="bd-nav-item is-system" aria-label="System mode">
+                            <span class="icon">
+                                <i class="fa fa-adjust" aria-hidden="true"></i>
+                            </span>
+                            <span>跟随</span>
+                        </button>
                     </div>
                 </div>
 
@@ -180,7 +199,7 @@
             <div class="level-item has-text-centered">
                 <div>
                     <p class="heading">项目</p>
-                    <p class="title">5</p>
+                    <p class="title">2</p>
                 </div>
             </div>
             <div class="level-item has-text-centered">
@@ -487,7 +506,7 @@
             <section class="box">
                 <h3 class="mb-3">目录</h3>
                 <ul>
-                    <li><a href="../category/project.html">项目</a> (4)
+                    <li><a href="../category/project.html">项目</a> (5)
                     </li>
                     <li><a href="../category/development.html">研发</a> (4)
                     </li>

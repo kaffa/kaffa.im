@@ -33,6 +33,19 @@
             href="https://kaffa.im/feed.xml"
             type="application/rss+xml" rel="alternate" title="Kaffa.im Full RSS Feed"/>
 
+
+    <script>
+        (function () {
+            var theme = null;
+            try {
+                theme = window.localStorage.getItem("bulma-theme");
+            } catch (e) {
+            }
+            if (theme === "dark" || theme === "light") {
+                document.documentElement.setAttribute("data-theme", theme);
+            }
+        })();
+    </script>
 </head>
 <body>
 <header>
@@ -137,6 +150,12 @@
                             </span>
                             <span>暗月</span>
                         </button>
+                        <button data-scheme="system" class="bd-nav-item is-system" aria-label="System mode">
+                            <span class="icon">
+                                <i class="fa fa-adjust" aria-hidden="true"></i>
+                            </span>
+                            <span>跟随</span>
+                        </button>
                     </div>
                 </div>
 
@@ -180,7 +199,7 @@
             <div class="level-item has-text-centered">
                 <div>
                     <p class="heading">项目</p>
-                    <p class="title">5</p>
+                    <p class="title">2</p>
                 </div>
             </div>
             <div class="level-item has-text-centered">
@@ -220,41 +239,11 @@
                     </p>
                     <a class="panel-block is-active panel-done is-hidden">
                         <div style="width: 100%;">
-                            <strong>KaffaWeb.三合</strong>
-                            <strong class="is-pulled-right">100.0%</strong>
-                            <p class="subtitle is-7">Kunnect Adventures & Fun</p>
-                            <progress class="progress is-small" value="100.0" max="100" style="width: auto;">
-                                100.0%
-                            </progress>
-                        </div>
-                    </a>
-                    <a class="panel-block is-active panel-done is-hidden">
-                        <div style="width: 100%;">
-                            <strong>琅環笔记</strong>
-                            <strong class="is-pulled-right">100.0%</strong>
-                            <p class="subtitle is-7">sth. about everything & everything about sth.</p>
-                            <progress class="progress is-small" value="100.0" max="100" style="width: auto;">
-                                100.0%
-                            </progress>
-                        </div>
-                    </a>
-                    <a class="panel-block is-active panel-ready is-hidden">
-                        <div style="width: 100%;">
                             <strong>ALaunch</strong>
-                            <strong class="is-pulled-right">0.0%</strong>
+                            <strong class="is-pulled-right">100.0%</strong>
                             <p class="subtitle is-7">be the first app</p>
-                            <progress class="progress is-small" value="0.0" max="100" style="width: auto;">
-                                0.0%
-                            </progress>
-                        </div>
-                    </a>
-                    <a class="panel-block is-active panel-doing">
-                        <div style="width: 100%;">
-                            <strong>FeedTools</strong>
-                            <strong class="is-pulled-right">33.0%</strong>
-                            <p class="subtitle is-7">Your feeds be yours.</p>
-                            <progress class="progress is-small" value="33.0" max="100" style="width: auto;">
-                                33.0%
+                            <progress class="progress is-small" value="100.0" max="100" style="width: auto;">
+                                100.0%
                             </progress>
                         </div>
                     </a>
@@ -709,6 +698,47 @@ https://kaffa.im/things/category/tag/category/the-structure-of-scientific-revolu
                             <span class="author_name">Kaffa</span>
                         </address>
                         <div class="block is-size-7">
+                            <time datetime="2024-03-07T12:00:00+08:00"> 2024-03-07 周四</time>
+                            创作一篇文章
+                        </div>
+                    </div>
+                </div>
+                <div class="block is-size-6 mx-2 my-2">
+                    <p class="first last">提示：文内有关于死亡的描述，建议有死亡忌讳者回避。此篇记录个人有关生命的小悟。</p>
+
+                </div>
+                <div class="article_tri">
+                </div>
+                <article class="box">
+                    <h2 class="title is-6">
+                        <a href="./life-is-some-associatedness.html" rel="bookmark"
+                           title="「生命·缘」的永久链接">生命·缘</a>
+                    </h2>
+                    <div class="media">
+                        <div class="media-content">
+                            <div class="is-size-7">
+                                <sup class="is-size-1 has-text-grey-light"
+                                     style="font-family: 'Times New Roman';
+                                            display: inline-block;
+                                            margin: -30px 0 -10px 0;"
+                                >“</sup>生命，缘，是一种牵连。
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </section>
+            <section class="box">
+                <div class="media">
+                    <div class="media-left">
+                        <figure class="image is-48x48">
+                            <img class="is-rounded" src="https://kaffa.im/static/img/kaffa-avatar.png" alt="avatar">
+                        </figure>
+                    </div>
+                    <div class="media-content">
+                        <address>
+                            <span class="author_name">Kaffa</span>
+                        </address>
+                        <div class="block is-size-7">
                             <time datetime="2024-03-07T09:26:00+08:00"> 2024-03-07 周四</time>
                             记录一条言论
                         </div>
@@ -1128,49 +1158,6 @@ https://kaffa.im/things/category/tag/category/the-structure-of-scientific-revolu
                         </div>                    </div>
                 </article>
             </section>
-            <section class="box">
-                <div class="media">
-                    <div class="media-left">
-                        <figure class="image is-48x48">
-                            <img class="is-rounded" src="https://kaffa.im/static/img/kaffa-avatar.png" alt="avatar">
-                        </figure>
-                    </div>
-                    <div class="media-content">
-                        <address>
-                            <span class="author_name">Kaffa</span>
-                        </address>
-                        <div class="block is-size-7">
-                            <time datetime="2024-02-22T14:00:00+08:00"> 2024-02-22 周四</time>
-                            阅读一本书籍
-                        </div>
-                    </div>
-                </div>
-                <div class="block is-size-6 mx-2 my-2">
-                    <p class="first last">月光倒囊入水，陶庵移舟过金山寺，二更鼓罢，龙王堂漆静，林下漏月光，疏疏如残雪。</p>
-
-                </div>
-                <div class="article_tri">
-                </div>
-                <article class="box">
-                    <h2 class="title is-6">
-                        <a href="./tao-an-meng-yi.html" rel="bookmark"
-                           title="「陶庵梦忆」的永久链接">陶庵梦忆</a>
-                    </h2>
-                    <div class="media">
-                        <div class="media-content">
-                            <div class="is-size-7">
-                                    汉学家史景迁说：“明朝灭亡时，张岱四十八岁，尔后他得去面对一个残酷的事实：让他活得多姿多彩的辉煌明朝，被各种竞逐的残暴、野心、绝望、贪婪力量所撕裂，土崩瓦解，蒙羞以终。他反复追思回想，事情愈是清晰，如迷雾笼罩的路径，于眼前重现，诸多遗忘的嘈嘈低语，也咆哮起来……”
-嘈嘈低语，是张岱娓娓展开的叙事方式；咆哮，是文字背后痛定思痛后的心情。
-“繁华靡丽，过眼皆空”，作者在《陶庵梦忆》的自序里，一句苍凉的低吟奠定了全书的基调。但是八卷本的《陶庵梦忆》作者写到的则都是自己往昔快乐的经历，品茗、赏花、观剧、访古...
-                            </div>
-                        </div>
-<div class="media-right">
-                            <figure class="image" style="max-width: 96px">
-                                <img src="/static/img/book/%E9%99%B6%E5%BA%B5%E6%A2%A6%E5%BF%86.jpg" alt="cover_image">
-                            </figure>
-                        </div>                    </div>
-                </article>
-            </section>
 <nav class="pagination is-small box" role="navigation" aria-label="pagination">
     <a class="pagination-previous"
        href="./index14.html" title="Previous">上一页</a>
@@ -1186,7 +1173,7 @@ https://kaffa.im/things/category/tag/category/the-structure-of-scientific-revolu
             <section class="box">
                 <h3 class="mb-3">目录</h3>
                 <ul>
-                            <li><a href="./category/project.html">项目</a> (4)</li>
+                            <li><a href="./category/project.html">项目</a> (5)</li>
                             <li><a href="./category/development.html">研发</a> (4)</li>
                             <li><a href="./category/programming.html">编程</a> (9)</li>
                             <li><a href="./category/website.html">网站</a> (22)</li>
@@ -1216,7 +1203,7 @@ https://kaffa.im/things/category/tag/category/the-structure-of-scientific-revolu
             <section class="box">
                 <h3 class="mb-3">标签</h3>
                 <div class="tags">
-<a class="tag" href="./tag/weekly.html" title="8">weekly</a><a class="tag" href="./tag/move-place.html" title="6">move-place</a><a class="tag" href="./tag/kaffaweb.html" title="6">kaffaweb</a><a class="tag" href="./tag/alaunch.html" title="5">ALaunch</a><a class="tag" href="./tag/fargo.html" title="5">fargo</a><a class="tag" href="./tag/rust.html" title="5">rust</a><a class="tag" href="./tag/work.html" title="5">work</a><a class="tag" href="./tag/php.html" title="4">php</a><a class="tag" href="./tag/pelican.html" title="4">Pelican</a><a class="tag" href="./tag/restructuredtext.html" title="4">reStructuredText</a><a class="tag" href="./tag/obsidian.html" title="3">Obsidian</a><a class="tag" href="./tag/marketing.html" title="3">marketing</a><a class="tag" href="./tag/ai.html" title="3">ai</a><a class="tag" href="./tag/small-web.html" title="3">small-web</a><a class="tag" href="./tag/html.html" title="3">html</a><a class="tag" href="./tag/zhang-dai.html" title="3">张岱</a><a class="tag" href="./tag/cyber-security.html" title="3">cyber-security</a><a class="tag" href="./tag/css.html" title="3">CSS</a><a class="tag" href="./tag/psychology.html" title="3">Psychology</a><a class="tag" href="./tag/think.html" title="3">think</a>                </div>
+<a class="tag" href="./tag/weekly.html" title="8">weekly</a><a class="tag" href="./tag/kaffaweb.html" title="7">KaffaWeb</a><a class="tag" href="./tag/move-place.html" title="6">move-place</a><a class="tag" href="./tag/alaunch.html" title="5">ALaunch</a><a class="tag" href="./tag/fargo.html" title="5">fargo</a><a class="tag" href="./tag/rust.html" title="5">rust</a><a class="tag" href="./tag/work.html" title="5">work</a><a class="tag" href="./tag/php.html" title="4">php</a><a class="tag" href="./tag/pelican.html" title="4">Pelican</a><a class="tag" href="./tag/restructuredtext.html" title="4">reStructuredText</a><a class="tag" href="./tag/obsidian.html" title="3">Obsidian</a><a class="tag" href="./tag/marketing.html" title="3">marketing</a><a class="tag" href="./tag/ai.html" title="3">ai</a><a class="tag" href="./tag/small-web.html" title="3">small-web</a><a class="tag" href="./tag/html.html" title="3">html</a><a class="tag" href="./tag/zhang-dai.html" title="3">张岱</a><a class="tag" href="./tag/cyber-security.html" title="3">cyber-security</a><a class="tag" href="./tag/css.html" title="3">CSS</a><a class="tag" href="./tag/psychology.html" title="3">Psychology</a><a class="tag" href="./tag/think.html" title="3">think</a>                </div>
                 <p class="is-primary mt-3"><a href=".tags.html" title="所有标签">更多 ...</a></p>
             </section>
 

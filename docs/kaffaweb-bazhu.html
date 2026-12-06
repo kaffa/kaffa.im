@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-7H14T5KLFJ"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        gtag('config', 'G-7H14T5KLFJ');
+    </script>
+        <title>Kaffa.im - 《KaffaWeb.八柱》规划</title>
+    <meta charset="utf-8">
+    <!--
+        Q1. 本站技术栈？
+        A1. 本站目前版本V2，主要技术栈有 reStructuredText, Markdown, Pelican with kaffa-theme, Bulma, Github Pages
+
+        Q2. 更多信息？
+        A2. 微信公众号：Kaffa
+    -->
+    <meta name="author" content="Kaffa">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="/static/css/font-awesome-4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="/static/css/bulma/css/bulma.min.css">
+    <link rel="stylesheet" href="/static/css/bulma-divider.min.css">
+    <link rel="stylesheet" href="/static/css/0.css">
+    <link
+            href="https://kaffa.im/feeds/all.atom.xml"
+            type="application/atom+xml" rel="alternate" title="Kaffa.im Full Atom Feed"/>
+    <link
+            href="https://kaffa.im/feed.xml"
+            type="application/rss+xml" rel="alternate" title="Kaffa.im Full RSS Feed"/>
+
+
+
+
+    <meta name="tags" content="KaffaWeb" />
+
+
+
+    <script>
+        (function () {
+            var theme = null;
+            try {
+                theme = window.localStorage.getItem("bulma-theme");
+            } catch (e) {
+            }
+            if (theme === "dark" || theme === "light") {
+                document.documentElement.setAttribute("data-theme", theme);
+            }
+        })();
+    </script>
+</head>
+<body>
+<header>
+    <nav class="navbar container is-max-widescreen" role="navigation" aria-label="main navigation">
+        <div class="navbar-brand">
+            <h1 class="navbar-item">
+                <a href="."><span class="is-italic author_name">Kaffa</span>.im</a>
+                <span class="ml-3"><span class="has-text-grey is-size-6"><span class="is-italic author_name">K</span>unnect</span><sup class="has-text-grey is-size-7">  <span class="is-italic author_name">a</span>dventures & <span class="is-italic author_name">f</span>un</sup></span>
+            </h1>
+
+            <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false"
+               data-target="navbarGlobal">
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+            </a>
+        </div>
+        <div id="navbarGlobal" class="navbar-menu">
+            <div class="navbar-start">
+            </div>
+            <div class="navbar-end">
+                <div class="navbar-item has-dropdown is-hoverable">
+                    <a class="navbar-link has-text-grey">专栏</a>
+                    <div class="navbar-dropdown is-boxed">
+                        <a class="navbar-item has-text-grey" href="/category/project.html">项目</a>
+                        <hr class="navbar-divider">
+                        <a class="navbar-item has-text-grey" href="/category/development.html">研发</a>
+                        <a class="navbar-item has-text-grey" href="/category/programming.html">编程</a>
+                    </div>
+                </div>
+                <div class="navbar-item has-dropdown is-hoverable">
+                    <a class="navbar-link has-text-grey">笔记</a>
+                    <div class="navbar-dropdown is-boxed">
+                        <a class="navbar-item has-text-grey" href="/category/website.html">网站</a>
+                        <hr class="navbar-divider">
+                        <a class="navbar-item has-text-grey" href="/category/reading.html">阅读</a>
+                        <hr class="navbar-divider">
+                        <a class="navbar-item has-text-grey" href="/category/digital.html">数智</a>
+                        <hr class="navbar-divider">
+                        <a class="navbar-item has-text-grey" href="/category/words.html">言论</a>
+                    </div>
+                </div>
+                <div class="navbar-item has-dropdown is-hoverable">
+                    <a class="navbar-link has-text-grey">创作</a>
+                    <div class="navbar-dropdown is-boxed">
+                        <a class="navbar-item has-text-grey" href="/category/article.html">文章</a>
+                        <hr class="navbar-divider">
+                        <a class="navbar-item has-text-grey" href="/category/software.html">软件</a>
+                        <hr class="navbar-divider">
+                        <a class="navbar-item has-text-grey" href="/category/book-list.html">书单</a>
+                        <hr class="navbar-divider">
+                        <a class="navbar-item has-text-grey" href="/category/weekly.html">周报</a>
+                    </div>
+                </div>
+                <div class="navbar-item has-dropdown is-hoverable">
+                    <a class="navbar-link has-text-grey">我的</a>
+                    <div class="navbar-dropdown is-boxed">
+                        <a class="navbar-item has-text-grey" href="/category/book.html">书</a>
+                        <a class="navbar-item has-text-grey" href="/category/movie.html">影</a>
+                        <a class="navbar-item has-text-grey" href="/category/music.html">音</a>
+                        <hr class="navbar-divider">
+                        <a class="navbar-item has-text-grey" href="/category/things.html">物</a>
+                    </div>
+                </div>
+                <div class="navbar-item has-dropdown is-hoverable">
+                    <a class="navbar-link has-text-grey">关于</a>
+                    <div class="navbar-dropdown is-boxed">
+                        <a class="navbar-item has-text-grey" href="/pages/about.html">站长</a>
+                        <a class="navbar-item has-text-grey" href="/pages/about-website.html">网站</a>
+                        <a class="navbar-item has-text-grey" href="/pages/contact.html">联系我</a>
+                        <hr class="navbar-divider">
+                        <a class="navbar-item has-text-grey" href="mailto:admin%40kaffa.im?subject=%E7%BD%91%E7%AB%99%E5%8F%8D%E9%A6%88&body=%E6%8F%90%E7%A4%BA%EF%BC%9A%E5%8F%AF%E5%8F%8D%E9%A6%88%E2%80%9C%E5%9C%A8%E4%BB%80%E4%B9%88%E5%9C%BA%E6%99%AF%E4%B8%8B%EF%BC%8C%E5%81%9A%E4%BB%80%E4%B9%88%E6%93%8D%E4%BD%9C%E6%97%B6%EF%BC%8C%E9%81%87%E5%88%B0%E4%BB%80%E4%B9%88%E9%97%AE%E9%A2%98%E3%80%82%E2%80%9D">网站反馈</a>
+                    </div>
+                </div>
+
+                <div class="navbar-item bd-nav-themes">
+                    <button id="js-cycle" class="bd-cycle js-burger is-moon" data-target="js-themes">
+                        <div class="bd-cycles">
+                            <div class="bd-cycle-sun">
+                                <span class="icon">
+                                    <i class="fa fa-lg fa-sun-o" aria-hidden="true"></i>
+                                </span>
+                            </div>
+
+                            <div class="bd-cycle-moon">
+                                <span class="icon">
+                                    <i class="fa fa-lg fa-moon-o" aria-hidden="true"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </button>
+                    <div id="js-themes" class="bd-nav-menu is-cycles js-menu js-themes">
+                        <button data-scheme="light" class="bd-nav-item is-sun" aria-label="Light mode">
+                            <span class="icon">
+                                <i class="fa fa-sun-o" aria-hidden="true"></i>
+                            </span>
+                            <span>日光</span>
+                        </button>
+                        <button data-scheme="dark" class="bd-nav-item is-moon" aria-label="Dark mode">
+                            <span class="icon">
+                                 <i class="fa fa-moon-o" aria-hidden="true"></i>
+                            </span>
+                            <span>暗月</span>
+                        </button>
+                        <button data-scheme="system" class="bd-nav-item is-system" aria-label="System mode">
+                            <span class="icon">
+                                <i class="fa fa-adjust" aria-hidden="true"></i>
+                            </span>
+                            <span>跟随</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!--
+                <div class="navbar-item">
+                    <div class="buttons">
+                        <a class="button is-primary">
+                        <strong>Sign up</strong>
+                        </a>
+                        <a class="button is-light">
+                        Log in
+                        </a>
+                    </div>
+                </div>
+                -->
+            </div>
+        </div>
+    </nav>
+</header>
+<main class="pb-4">
+<article class="content">
+    <section class="hero hero-theme-image" style="
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-image: url('/static/img/2026/kaffaweb-bazhu-light.png');        --hero-image-dark: url('/static/img/2026/kaffaweb-bazhu-dark.png');">
+        <div class="hero-body">
+            <h2 class="title is-family-primary is-max-desktop has-text-white is-size-1 has-text-centered"
+                style="margin-top: calc(247px - 1rem - 3rem); text-shadow: 1px 1px 1px #000000;"
+            ><a href="./kaffaweb-bazhu.html"
+                rel="bookmark"
+                title="「《KaffaWeb.八柱》规划」的永久链接"
+            >《KaffaWeb.八柱》规划</a></h2>
+            <p class="is-max-desktop has-text-white is-size-7 has-text-centered">
+                    <a href="./author/kaffa.html">Kaffa</a>
+                发布于 <time datetime="2026-12-05T16:57:00+08:00">2026-12-05 周六</time>
+                最后修改 <time datetime="2026-12-05T16:57:00+08:00">2026-12-05 周六</time>
+            </p>
+        </div>
+    </section>
+
+    <section class="container is-max-desktop box content mt-4 p-6">
+
+
+        <div class="mb-2">
+            <span>分类:</span>
+            <a class="tag is-medium" href="./category/project.html">项目</a>
+            <span class="ml-2">标签:</span>
+            <a class="tag is-medium" href="./tag/kaffaweb.html">KaffaWeb</a>
+
+
+        </div>
+
+        <div class="mb-5">
+            
+        </div>
+
+
+        <h2>背景介绍</h2>
+<p>通过 KaffaWeb 2.0 ，我把散落的生活聚合在一起，我希望 KaffaWeb 3.0 让这个中心长出一片森林。本篇是 2.0 的最后一篇文章，也是 3.0（项目代号：八柱）的立项书。下面是回顾：</p>
+<ul>
+<li>2018 年建站，2023 年冬 <a href="/kaffaweb-sanhe.html">2.0（三合）</a> 上线（2023-10-17 ~ 2023-11-17），定位“个人数字生活中心”；运行至今，文本约 330 篇、15 个分类、285 个标签页。</li>
+<li>2.0 解决了“聚合”的问题：数据自主权、书影音、项目快照、周报、评论与友邻，但未解决“生长”的问题：时间流强、空间感弱；内容分类和功能区分不清晰；标签长尾未治理；首页门户化、探索性弱；缺少双链。</li>
+<li>时代背景：大语言模型发展，AI在近两年攻破不少领域，从最初的围棋、文本、图形生成，到音乐视频，到编程、办公，甚至包括彻底改变了数学、蛋白质结构，这个时代注意力被算法与 AI 
+  摘要分流，独立站点与<a href="/any-conclusion-reflections-on-digital-gardening.html">数字花园</a>的价值反而上升；“我数由我不由它”的 KaffaPod 愿景不变。</li>
+<li>3.0 的定位：从 Stream 到 Topography —— 从“聚合”到“生长”。</li>
+<li>版本序列：三合（2.0）→ 八柱（3.0）→ 列星。在<a href="/kaffaweb-sanhe-summary.html">「KaffaWeb.三合」总结</a>中预留的“八柱”事项（评论列表、手机发布等）一并归入八柱统筹，取舍在规划中细化。</li>
+</ul>
+<h2>商业论证</h2>
+<h3>SWOT 分析</h3>
+<ul>
+<li>S：编程能力、现有的文本、数据管线（<a href="/kaffaweb-plugin.html">kaffapod</a> / plantuml / 评论）、<span class="is-italic author_name">Kaffa</span>.im <a href="/kaffaweb-brand-building-notes.html">品牌</a>。</li>
+<li>W：时间成本；单人推进；旧模板技术债；迁移更现代的技术生态的限制。</li>
+<li>O：数字花园与独立博客复兴；AI 时代对可信个人内容的需求；主题与标签的可探索性。</li>
+<li>T：平台与 AI 分流注意力；工具迁移成本；长期维护精力。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>SWOT</th>
+<th>S</th>
+<th>W</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O</td>
+<td>能力和内容可支撑完整重构</td>
+<td>时间成本，单人投入，节奏需分阶段</td>
+</tr>
+<tr>
+<td>T</td>
+<td>T 不可改变，接受并顺势</td>
+<td>重构范围易失控，需以 URL 与数据为锚</td>
+</tr>
+</tbody>
+</table>
+<h3>论证要点</h3>
+<ul>
+<li>需求内驱：谁不想拥有个人数据的控制权？但控制之后，内容的趣味需要一个可探索的结构，否则只是仓库。</li>
+<li>收益实现：MVP（门厅 + 标签/主题页）→ 产品（轻花园 + 类型化列表）→ 服务（朋友可漫游、订阅）。</li>
+<li>重要假设：自己仍是第一用户；内容继续以 RST / MD 产出；不引入第二套系统；原假设迁移 Astro 只在触发条件满足时再考虑。</li>
+<li>高级目标：KaffaPod（我数由我不由它，门厅到数字花园）；</li>
+<li>项目指标：发布耗时（构建 + 推送）、主题覆盖率、浏览深度、内容产量。</li>
+<li>退出条件：时间不支持投入；或 Pelican 优化后维护成本仍高于收益。</li>
+<li>项目风险：URL/评论失联；模板重构范围失控；标签治理工作量；Turbo 与文章内联脚本兼容。</li>
+<li>复杂程度：Pelican + Jinja 模板 + 少量插件 + Turbo/Pagefind；无框架迁移（Astro 下版本再评估）。</li>
+<li>项目资源：单人个体软件过程 + AI 协作。</li>
+<li>项目里程碑：<ol>
+<li>门厅与时间流；</li>
+<li>主题层；</li>
+<li>轻花园；</li>
+<li>列表与详情；</li>
+<li>丝滑与性能；</li>
+<li>构建提速。</li>
+</ol>
+</li>
+<li>法律合规性：内容许可 CC BY-NC-SA 4.0 不变。</li>
+</ul>
+<h2>项目收益</h2>
+<ul>
+<li>有形：更好的收录与留存；专栏/订阅转化（AFF 已标注）；减少重复维护。</li>
+<li>无形：可探索性、朋友体验、写作反馈、双链与主题的长期资产。</li>
+</ul>
+<h2>假设确认</h2>
+<p>个体软件过程，在前面版本已有体现，从略。</p>
+<h2>项目简介</h2>
+<ul>
+<li>一句话：KaffaWeb 3.0（八柱）是个人数字花园的门厅与地图——以主题为径、以时间为流、以朋友为邻。</li>
+<li>项目目标：<ol>
+<li>S：门厅 + 时间流 + 主题/标签双层上线，URL 全部不变；</li>
+<li>M：8+ 详情模板、主题页、反链、搜索可用；</li>
+<li>A：六里程碑推进，每阶段可独立回滚；</li>
+<li>R：承接 KaffaPod 与数字花园方向；</li>
+<li>T：待定（建议按 2 小时/日推进，不设硬 Deadline）。</li>
+</ol>
+</li>
+</ul>
+<h3>八柱</h3>
+<p>八柱是 3.0 的八个支柱，也是版本代号的来处：</p>
+<h4>《天问》八柱花絮</h4>
+<p>《天问》问的是「八柱何当？东南何亏？」<sup id="fnref:b1"><a class="footnote-ref" href="#fn:b1">1</a></sup> ——屈原只问不答，也不曾给出名字。后世注家替它补答案，补出了两套体系：一说八柱是地上的八座山，王逸只称「天有八山为柱」<sup id="fnref:b2"><a class="footnote-ref" href="#fn:b2">2</a></sup>而不列名，至清代蒋骥才以《淮南子·地形训》的八极之山逐一配对<sup id="fnref:b3"><a class="footnote-ref" href="#fn:b3">3</a></sup>；一系说八柱在地下，洪兴祖引纬书《河图》<sup id="fnref:b4"><a class="footnote-ref" href="#fn:b4">4</a></sup>，讲昆仑之下有八柱，柱广十万里、三千六百轴互相牵制，同样没有八个名字。柳宗元更彻底，一句「完离不属，焉恃夫八柱」<sup id="fnref:b5"><a class="footnote-ref" href="#fn:b5">5</a></sup>，干脆不承认柱子存在。</p>
+<p>八柱代号，取风骨，不究考据：一个未答之问，或一种撑起系统的结构。八柱由此对应八座山，也对应 3.0 的八大特性：</p>
+<div class="table-container table-nowrap-cols">
+<table>
+<thead>
+<tr>
+<th>柱</th>
+<th>位</th>
+<th>山（门）</th>
+<th>释义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>门厅</td>
+<td>东北</td>
+<td>方土之山（苍门）</td>
+<td>苍门是天之入口，方土是四方之土。首页先把「我是谁、从哪逛」立在门口，一页画完全站的地图。</td>
+</tr>
+<tr>
+<td>流</td>
+<td>东</td>
+<td>东极之山（开明之门）</td>
+<td>日出东方，开明为昼之始。时间流倒序而读，从最近的一天开始。</td>
+</tr>
+<tr>
+<td>主题</td>
+<td>东南</td>
+<td>波母之山（阳门）</td>
+<td>波母是水之源，阳门主生发。主题是内容的分水岭，也是探索的径。</td>
+</tr>
+<tr>
+<td>标签</td>
+<td>南</td>
+<td>南极之山（暑门）</td>
+<td>南方暑门，万物蕃殖。标签自由生长，热度即长尾的温度。</td>
+</tr>
+<tr>
+<td>列表</td>
+<td>西南</td>
+<td>编驹之山（白门）</td>
+<td>编驹者，编排而次之。类型化列表做的正是编次：把同类内容排成队。</td>
+</tr>
+<tr>
+<td>详情</td>
+<td>西</td>
+<td>西极之山（阊阖之门）</td>
+<td>阊阖为天门，入此门方见宫室之全。一篇详情，是内容最完整的一道门；西方主收成，秋收而西成。</td>
+</tr>
+<tr>
+<td>花园</td>
+<td>西北</td>
+<td>不周之山（幽都之门）</td>
+<td>不周是折断的天柱，幽都在地之下。双链把断柱接起，把根须连成网——花园从不周处生长。</td>
+</tr>
+<tr>
+<td>丝滑</td>
+<td>北</td>
+<td>北极之山（寒门）</td>
+<td>北方曰玄，寒门主藏。好的交互应当藏起来：软导航、转场、搜索都不喧哗，只是快。</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>需要说清的是：这套山名不是屈原的原文，而是「后世楚辞注家以《淮南》八极之山附会《天问》八柱」；《淮南子》原文作「八极」，清儒另有校语认为本字当作「八柱」，属版本异说，二说并存，未定于一尊<sup id="fnref:b6"><a class="footnote-ref" href="#fn:b6">6</a></sup>。若哪天想回到《天问》「未答之问」的气质，八柱也可以只作架构意象，不配山名——这个期权保留。</p>
+<ol>
+<li>门厅：首页从时间流改为门厅与地图，回答“我是谁、从哪逛”。</li>
+<li>流：时间流独立成页，保留倒叙阅读。</li>
+<li>主题：受控主题（Topic）与主题页，作为导航与探索的主干。</li>
+<li>标签：自由标签与治理，保留长尾，旧分类归档。</li>
+<li>列表：按内容类型的列表页，复用现有 URL。</li>
+<li>详情：按 kind 定制的详情模板（8+ 套）。</li>
+<li>花园：反链、[[slug]] 双链、相关内容与主题图谱。</li>
+<li>丝滑：软导航、跨文档转场、搜索与性能预算。</li>
+</ol>
+<p>八柱分六阶段落地：门厅与时间流 → 主题层 → 轻花园 → 列表与详情 → 丝滑与性能 → 构建提速。</p>
+<ul>
+<li>版本号：八柱。</li>
+<li>Mantra：Kultivate A Forest（KAF）<sup id="fnref:f1"><a class="footnote-ref" href="#fn:f1">7</a></sup>。F 的演化：Free → Fun → Forest。</li>
+<li>灵感：数字园艺（Maggie Appleton、Caufield）；2.0 两年的反思；Astro 评估后的取舍。</li>
+<li>计划时间范围：2026.12.01 ~ 2027.12.30。</li>
+<li>项目范围：<ol>
+<li>门厅与地图：<a href="/kaffaweb-theme-and-index-page.html">首页改版</a>、/timeline/、导航重构（含 index2..28 重定向桩）；</li>
+<li>主题层：kind/topic/tag 数据模型、标签治理、重点主题（软件/金融/量化）；</li>
+<li>轻花园：反链、[[slug]] 双链、相关内容、d3 主题图谱；</li>
+<li>列表与详情：类型化列表（复用 category URL）、按 kind 分 8+ 模板；</li>
+<li>丝滑与性能：Turbo、原生 View Transitions、Pagefind、资源瘦身；</li>
+<li>构建提速：plantuml / kaffapod 耗时测量与缓存。</li>
+</ol>
+</li>
+<li>不在范围：URL 变更；评论系统替换；note.kaffa.im 子域（Quartz）；Astro 迁移（条件触发）；内容从 RST 迁移到 MD。</li>
+</ul>
+<h2>项目规划</h2>
+<ul>
+<li>方案：无工期工时压力，按 2 小时/日推进。</li>
+<li>进度：六阶段顺序推进，每阶段发布即可用。</li>
+<li>预算：待估（先估 Phase 1-2）。</li>
+<li>预测：Phase 1 先行，验证门厅形态与 URL 保命策略。</li>
+<li>组织：个人 + AI，任意地点。</li>
+<li>方针：先结构后视觉；URL 与数据不动。</li>
+<li>程序：每阶段按“规划→设计→实现→验证→发布”进行。</li>
+<li>标准：每阶段以 URL 校验与 Lighthouse 对比为验收。</li>
+</ul>
+<h2>知识规划</h2>
+<p>技术站笔记输出：</p>
+<ul>
+<li>Turbo 与跨文档 View Transitions 在 Pelican 的落地</li>
+<li>Pagefind 集成</li>
+<li>反链插件与 [[slug]] 预处理</li>
+<li>标签治理与主题页生成</li>
+<li>构建耗时测量与缓存</li>
+</ul>
+<p>项目过程笔记输出：</p>
+<ul>
+<li>3.0 定位（门厅 + 花园）</li>
+<li>门厅与时间流的设计</li>
+<li>kind / topic / tag 模型</li>
+<li>为什么不上 Astro</li>
+</ul>
+<h2>配置管理</h2>
+<ul>
+<li>GitHub：https://github.com/kaffa/kaffa.github.io</li>
+<li>发布：沿用 master + docs/ 与 aio.cmd</li>
+</ul>
+<h2>参考链接</h2>
+<ul>
+<li><a href="https://maggieappleton.com/garden-history">Maggie Appleton：数字花园简史</a></li>
+<li><a href="https://turbo.hotwired.dev/">Turbo</a>：软导航与局部更新</li>
+<li><a href="https://pagefind.app/">Pagefind</a>：静态站点搜索</li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API">View Transitions API（MDN）</a>：跨文档转场</li>
+</ul>
+<h2>脚注</h2>
+<div class="footnote">
+<hr>
+<ol>
+<li id="fn:b1">
+<p>屈原<a href="https://ctext.org/chu-ci/tian-wen/zh">《天问》</a>：「八柱何当？东南何亏？」只问未答，亦未列名。&#160;<a class="footnote-backref" href="#fnref:b1" title="Jump back to footnote 1 in the text">&#8617;</a></p>
+</li>
+<li id="fn:b2">
+<p>王逸《楚辞章句》：「言天有八山为柱。」只定性为山，不列山名。&#160;<a class="footnote-backref" href="#fnref:b2" title="Jump back to footnote 2 in the text">&#8617;</a></p>
+</li>
+<li id="fn:b3">
+<p>蒋骥《山带阁注楚辞》以<a href="https://ctext.org/huainanzi/di-xing-xun/zh">《淮南子·地形训》</a>八极之山配《天问》八柱：方土之山曰苍门、东极之山曰开明之门、波母之山曰阳门、南极之山曰暑门、编驹之山曰白门、西极之山曰阊阖之门、不周之山曰幽都之门、北极之山曰寒门。《淮南子》原文称「八极」，清儒王念孙等谓「八极」本作「八柱」，属校勘异说，非定论。&#160;<a class="footnote-backref" href="#fnref:b3" title="Jump back to footnote 3 in the text">&#8617;</a></p>
+</li>
+<li id="fn:b4">
+<p>洪兴祖《楚辞补注》引《河图》：「昆仑者，地之中也，地下有八柱，柱广十万里，有三千六百轴，互相牵制，名山大川，孔穴相通。」纬书体系，只述体量与联动，无八柱之名。&#160;<a class="footnote-backref" href="#fnref:b4" title="Jump back to footnote 4 in the text">&#8617;</a></p>
+</li>
+<li id="fn:b5">
+<p>柳宗元《天对》：「完离不属，焉恃夫八柱！」意为天地本元气弥漫，非拼接之实体，不待柱撑——直接消解神话前提。&#160;<a class="footnote-backref" href="#fnref:b5" title="Jump back to footnote 5 in the text">&#8617;</a></p>
+</li>
+<li id="fn:b6">
+<p>近现代楚辞研究（闻一多、游国恩等）多承认「地上八柱」与「地下八柱」二说并存，未定于一尊。&#160;<a class="footnote-backref" href="#fnref:b6" title="Jump back to footnote 6 in the text">&#8617;</a></p>
+</li>
+<li id="fn:f1">
+<p>KAF：1.0 Keep Agile &amp; Free、2.0 Kunnect Adventures &amp; Fun、3.0 Kultivate A Forest；F 的谱系 Free → Fun → Forest。森林隐喻：花园靠修整，森林靠共生，双链如菌根网络。&#160;<a class="footnote-backref" href="#fnref:f1" title="Jump back to footnote 7 in the text">&#8617;</a></p>
+</li>
+</ol>
+</div>
+        <div class="is-divider" data-content="giscus"></div>
+
+        <script src="https://giscus.app/client.js"
+                data-repo="kaffa/kaffa.im"
+                data-repo-id="MDEwOlJlcG9zaXRvcnkxMzczOTc1Mzk="
+                data-category="Announcements"
+                data-category-id="DIC_kwDOCDCFI84CdT9x"
+                data-mapping="pathname"
+                data-strict="0"
+                data-reactions-enabled="1"
+                data-emit-metadata="1"
+                data-input-position="top"
+                data-theme="light_protanopia"
+                data-lang="zh-CN"
+                data-loading="lazy"
+                crossorigin="anonymous"
+                async>
+        </script>
+
+        <div class="is-divider" data-content="gitalk"></div>
+        <div id="gitalk-container"></div>
+
+        <link rel="stylesheet" href="https://unpkg.com/gitalk/dist/gitalk.css">
+        <script src="https://unpkg.com/gitalk/dist/gitalk.min.js"></script>
+        <script>
+          var gitalk = new Gitalk({
+            clientID: '47c6091c4039fb3df197',
+            clientSecret: '8ed206e3b86fb7a90a0dd78d4ed3425d7384b45a',
+            repo: 'kaffa.github.io',
+            owner: 'kaffa',
+            admin: ['kaffa'],
+            id: location.pathname.substr(0, 50),
+            distractionFreeMode: false
+          });
+          gitalk.render('gitalk-container');
+        </script>
+
+    </section>
+</article>
+
+</main>
+<footer class="footer is-max-widescreen">
+    <div class="content has-text-centered">
+        版权所有 &copy; 2018-2024 <strong><a href="."><span class="is-italic author_name">Kaffa</span>.im</a></strong> 诚心良品 开放质造
+        <p>
+            本站内容采用<a href="http://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY NC SA 4.0</a>许可证
+        </p>
+        <p>
+            <a href="https://www.foreverblog.cn/" target="_blank" class="mr-3">
+                <img src="https://img.foreverblog.cn/logo_en_default.png" alt="" style="width:auto;height:24px;">
+            </a>
+            <a href="https://www.boyouquan.com/planet-shuttle" target="_blank" class="mr-3">
+                <img src="https://www.boyouquan.com/assets/images/sites/logo/planet-shuttle.png" alt="" style="width:auto;height:24px;">
+            </a>
+            <a href="https://www.travellings.cn/go.html" target="_blank" rel="noopener" title="开往-友链接力">
+                <img src="https://www.travellings.cn/assets/logo.svg" alt="开往-友链接力" style="width:auto;height:24px;">
+            </a>
+        </p>
+    </div>
+</footer>
+
+<div class="modal" id="modal-project">
+    <div class="modal-background"></div>
+    <div class="modal-content">
+        <div class="box">
+            <p>在建设中...</p>
+        </div>
+    </div>
+    <button class="modal-close is-large" aria-label="close"></button>
+</div>
+
+<div class="modal" id="modal-image">
+  <div class="modal-background"></div>
+  <div class="modal-content">
+    <p class="image">
+      <img id="img-modal-image" src="https://bulma.io/assets/images/placeholders/1280x960.png" alt="">
+    </p>
+  </div>
+  <button class="modal-close is-large" aria-label="close"></button>
+</div>
+
+<script src="/static/js/base.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        /*====================
+          navbar
+         ====================*/
+        const $navbarBurgers = Array.prototype.slice.call(document.querySelectorAll('.navbar-burger'), 0);
+        $navbarBurgers.forEach(el => {
+            el.addEventListener('click', () => {
+                const target = el.dataset.target;
+                const $target = document.getElementById(target);
+                el.classList.toggle('is-active');
+                $target.classList.toggle('is-active');
+
+            });
+        });
+
+        /*====================
+          Projects
+         ====================*/
+        const $panelTab = Array.prototype.slice.call(document.querySelectorAll('.panel-tabs a'), 0);
+        $panelTab.forEach(el => {
+            el.addEventListener('click', () => {
+                const $siblings = el.parentNode.children;
+                for (let i = 0; i < $siblings.length; i++) {
+                    $siblings[i].classList.remove('is-active');
+                }
+                el.classList.add('is-active');
+
+                if (el.title == 'all') {
+                    const $panelBlock = document.querySelectorAll(".panel-block");
+                    for (let i = 0; i < $panelBlock.length; i++) {
+                        $panelBlock[i].classList.remove("is-hidden");
+                    }
+                } else {
+                    const $panelBlock = document.querySelectorAll(".panel-block");
+                    for (let i = 0; i < $panelBlock.length; i++) {
+                        $panelBlock[i].classList.add("is-hidden");
+                    }
+
+                    const $targetPanelBlock = document.querySelectorAll(".panel-block.panel-" + el.title);
+                    for (let i = 0; i < $targetPanelBlock.length; i++) {
+                        $targetPanelBlock[i].classList.remove("is-hidden");
+                    }
+                }
+            });
+        });
+
+        /*====================
+          Email
+         ====================*/
+        const $email = Array.prototype.slice.call(document.querySelectorAll('email'), 0);
+        $email.forEach(el => {
+            el.innerText = ['admin', '@', 'kaffa.im'].join('');
+        });
+
+        /*====================
+          Table
+        ====================*/
+        var altKeyPressed = false;
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Alt' && !altKeyPressed) {
+                event.preventDefault();
+                altKeyPressed = true;
+                var rows = document.querySelectorAll('.alt');
+                rows.forEach(function(row) {
+                    row.style.display = 'table-row';
+                });
+            }
+        });
+
+        document.addEventListener('keyup', function(event) {
+            if (event.key === 'Alt' && altKeyPressed) {
+                event.preventDefault();
+                altKeyPressed = false;
+                var rows = document.querySelectorAll('.alt');
+                rows.forEach(function(row) {
+                    row.style.display = 'none';
+                });
+            }
+        });
+    });
+
+</script>
+</body>
+</html>

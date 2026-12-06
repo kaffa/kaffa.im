@@ -213,7 +213,8 @@ document.addEventListener("DOMContentLoaded", () => {
     state.appliedTheme = theme;
 
     if (theme === SYSTEM_THEME) {
-      state.appliedTheme = state.OSTheme;
+      // 20261206 修改：系统偏好探测失败时回落到默认主题
+      state.appliedTheme = state.OSTheme || DEFAULT_THEME;
       document.documentElement.removeAttribute("data-theme");
       window.localStorage.removeItem(STORAGE_KEY);
     } else {
@@ -266,6 +267,9 @@ document.addEventListener("DOMContentLoaded", () => {
     el.addEventListener("click", () => {
       const theme = el.dataset.scheme;
       setTheme(theme);
+
+      // 20261206 添加：选择后收起主题菜单，避免与图标状态不同步
+      document.getElementById("js-themes").classList.remove("is-active");
     });
   });
 
@@ -276,12 +280,16 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  // 20261206 修改：系统主题变化时仅在“跟随系统”下重新解析，不再固化为显式主题
   window
     .matchMedia("(prefers-color-scheme: dark)")
     .addEventListener("change", (event) => {
       const theme = event.matches ? "dark" : "light";
       state.OSTheme = theme;
-      setTheme(theme);
+
+      if (state.chosenTheme === SYSTEM_THEME) {
+        setTheme(SYSTEM_THEME);
+      }
     });
 
   // BURGERS

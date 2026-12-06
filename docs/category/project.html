@@ -34,6 +34,19 @@
             href="https://kaffa.im/feed.xml"
             type="application/rss+xml" rel="alternate" title="Kaffa.im Full RSS Feed"/>
 
+
+    <script>
+        (function () {
+            var theme = null;
+            try {
+                theme = window.localStorage.getItem("bulma-theme");
+            } catch (e) {
+            }
+            if (theme === "dark" || theme === "light") {
+                document.documentElement.setAttribute("data-theme", theme);
+            }
+        })();
+    </script>
 </head>
 <body>
 <header>
@@ -138,6 +151,12 @@
                             </span>
                             <span>暗月</span>
                         </button>
+                        <button data-scheme="system" class="bd-nav-item is-system" aria-label="System mode">
+                            <span class="icon">
+                                <i class="fa fa-adjust" aria-hidden="true"></i>
+                            </span>
+                            <span>跟随</span>
+                        </button>
                     </div>
                 </div>
 
@@ -180,7 +199,7 @@
             <div class="level-item has-text-centered">
                 <div>
                     <p class="heading">项目</p>
-                    <p class="title">5</p>
+                    <p class="title">2</p>
                 </div>
             </div>
             <div class="level-item has-text-centered">
@@ -235,6 +254,45 @@
                 </div>
             </section>
 
+            <section class="box">
+                <div class="media">
+                    <div class="media-left">
+                        <figure class="image is-48x48">
+                            <img class="is-rounded" src="https://kaffa.im/static/img/kaffa-avatar.png" alt="avatar">
+                        </figure>
+                    </div>
+                    <div class="media-content">
+                        <address>
+                            <span class="author_name">Kaffa</span>
+                        </address>
+                        <div class="block is-size-7">
+                            <time datetime="2026-12-05T16:57:00+08:00"> 2026-12-05 周六</time>
+                            启动一个项目
+                        </div>
+                    </div>
+                </div>
+                <div class="block is-size-6 mx-2 my-2">
+                    <p>从项目管理角度，本篇可看作是《KaffaWeb.八柱》的项目章程，估计在列星版本中，不再需要项目规划了，毕竟项目 Project 一词源自于“曼哈顿”计划，是大规模组织人协同工作的工程科学，也许 AI Agents 有参考价值；八柱即 KaffaWeb 3.0，承接三合，从门厅走向森林，本文也是公开构建（Build in Public) 的一部分。</p>
+                </div>
+                <div class="article_tri">
+                </div>
+                <article class="box">
+                    <h2 class="title is-6">
+                        <a href="../kaffaweb-bazhu.html" rel="bookmark"
+                           title="「《KaffaWeb.八柱》规划」的永久链接">《KaffaWeb.八柱》规划</a>
+                    </h2>
+                    <div class="media">
+                        <div class="media-content">
+                            <div class="is-size-7">
+                            </div>
+                        </div>
+<div class="media-right">
+                            <figure class="image" style="max-width: 96px">
+                                <img src="/static/img/2026/kaffaweb-bazhu-light.png" alt="cover_image">
+                            </figure>
+                        </div>                    </div>
+                </article>
+            </section>
             <section class="box">
                 <div class="media">
                     <div class="media-left">
@@ -393,7 +451,7 @@
             <section class="box">
                 <h3 class="mb-3">目录</h3>
                 <ul>
-                    <li><a href="../category/project.html">项目</a> (4)
+                    <li><a href="../category/project.html">项目</a> (5)
                     </li>
                     <li><a href="../category/development.html">研发</a> (4)
                     </li>

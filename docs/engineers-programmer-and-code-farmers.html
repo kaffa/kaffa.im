@@ -40,6 +40,19 @@
     <meta name="tags" content="Programming" />
 
 
+
+    <script>
+        (function () {
+            var theme = null;
+            try {
+                theme = window.localStorage.getItem("bulma-theme");
+            } catch (e) {
+            }
+            if (theme === "dark" || theme === "light") {
+                document.documentElement.setAttribute("data-theme", theme);
+            }
+        })();
+    </script>
 </head>
 <body>
 <header>
@@ -144,6 +157,12 @@
                             </span>
                             <span>暗月</span>
                         </button>
+                        <button data-scheme="system" class="bd-nav-item is-system" aria-label="System mode">
+                            <span class="icon">
+                                <i class="fa fa-adjust" aria-hidden="true"></i>
+                            </span>
+                            <span>跟随</span>
+                        </button>
                     </div>
                 </div>
 
@@ -169,7 +188,7 @@
         background-position: center;
         background-repeat: no-repeat;
         background-size: cover;
-        background-image: url('/static/img/2023/engineers-programmers-and-code-farmers.svg')">
+        background-image: url('/static/img/2023/engineers-programmers-and-code-farmers.svg');">
         <div class="hero-body">
             <h2 class="title is-family-primary is-max-desktop has-text-white is-size-1 has-text-centered"
                 style="margin-top: calc(247px - 1rem - 3rem); text-shadow: 1px 1px 1px #000000;"

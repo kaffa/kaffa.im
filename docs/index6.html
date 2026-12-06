@@ -33,6 +33,19 @@
             href="https://kaffa.im/feed.xml"
             type="application/rss+xml" rel="alternate" title="Kaffa.im Full RSS Feed"/>
 
+
+    <script>
+        (function () {
+            var theme = null;
+            try {
+                theme = window.localStorage.getItem("bulma-theme");
+            } catch (e) {
+            }
+            if (theme === "dark" || theme === "light") {
+                document.documentElement.setAttribute("data-theme", theme);
+            }
+        })();
+    </script>
 </head>
 <body>
 <header>
@@ -137,6 +150,12 @@
                             </span>
                             <span>暗月</span>
                         </button>
+                        <button data-scheme="system" class="bd-nav-item is-system" aria-label="System mode">
+                            <span class="icon">
+                                <i class="fa fa-adjust" aria-hidden="true"></i>
+                            </span>
+                            <span>跟随</span>
+                        </button>
                     </div>
                 </div>
 
@@ -180,7 +199,7 @@
             <div class="level-item has-text-centered">
                 <div>
                     <p class="heading">项目</p>
-                    <p class="title">5</p>
+                    <p class="title">2</p>
                 </div>
             </div>
             <div class="level-item has-text-centered">
@@ -220,41 +239,11 @@
                     </p>
                     <a class="panel-block is-active panel-done is-hidden">
                         <div style="width: 100%;">
-                            <strong>KaffaWeb.三合</strong>
-                            <strong class="is-pulled-right">100.0%</strong>
-                            <p class="subtitle is-7">Kunnect Adventures & Fun</p>
-                            <progress class="progress is-small" value="100.0" max="100" style="width: auto;">
-                                100.0%
-                            </progress>
-                        </div>
-                    </a>
-                    <a class="panel-block is-active panel-done is-hidden">
-                        <div style="width: 100%;">
-                            <strong>琅環笔记</strong>
-                            <strong class="is-pulled-right">100.0%</strong>
-                            <p class="subtitle is-7">sth. about everything & everything about sth.</p>
-                            <progress class="progress is-small" value="100.0" max="100" style="width: auto;">
-                                100.0%
-                            </progress>
-                        </div>
-                    </a>
-                    <a class="panel-block is-active panel-ready is-hidden">
-                        <div style="width: 100%;">
                             <strong>ALaunch</strong>
-                            <strong class="is-pulled-right">0.0%</strong>
+                            <strong class="is-pulled-right">100.0%</strong>
                             <p class="subtitle is-7">be the first app</p>
-                            <progress class="progress is-small" value="0.0" max="100" style="width: auto;">
-                                0.0%
-                            </progress>
-                        </div>
-                    </a>
-                    <a class="panel-block is-active panel-doing">
-                        <div style="width: 100%;">
-                            <strong>FeedTools</strong>
-                            <strong class="is-pulled-right">33.0%</strong>
-                            <p class="subtitle is-7">Your feeds be yours.</p>
-                            <progress class="progress is-small" value="33.0" max="100" style="width: auto;">
-                                33.0%
+                            <progress class="progress is-small" value="100.0" max="100" style="width: auto;">
+                                100.0%
                             </progress>
                         </div>
                     </a>
@@ -715,6 +704,63 @@ https://kaffa.im/things/category/tag/category/the-structure-of-scientific-revolu
                     </div>
                 </div>
                 <div class="block is-size-6 mx-2 my-2">
+                    <p class="first last">一本有关珠宝历史的书，当然也和艺术史不分家</p>
+
+                </div>
+                <div class="article_tri">
+                </div>
+                <article class="box">
+                    <h2 class="title is-6">
+                        <a href="./glitz-and-gold.html" rel="bookmark"
+                           title="「浮华与金戈（中世纪上）」的永久链接">浮华与金戈（中世纪上）</a>
+                    </h2>
+                    <div class="media">
+                        <div class="media-content">
+                            <div class="is-size-7">
+                                    正版授权 Seller : Bonrise
+ 加微信[soweinc]每天分享好书,邀你加入国际（来自北美 澳洲 日本 南亚 欧洲...的精英书友）微信群学习交流.
+ 微信好友购书价格5-9个折扣.
+ 《珠宝传奇Ⅰ：浮华与金戈（中世纪上）》(祺Ⅳ)
+ 
+ 作者:祺Ⅳ
+ 出版社:中国青年出版社
+ 
+ 装订方式:平装
+ 版次:第1版
+ 开本:32开
+ 出版时间:2020-01-01
+ 用纸:纯质纸
+ 页数:376
+ 语种:
+ 丛书名:
+ 类目:历史|世界史
+                            </div>
+                        </div>
+<div class="media-right">
+                            <figure class="image" style="max-width: 96px">
+                                <img src="/static/img/book/%E6%B5%AE%E5%8D%8E%E4%B8%8E%E9%87%91%E6%88%88%E4%B8%AD%E4%B8%96%E7%BA%AA%E4%B8%8A/%E7%8F%A0%E5%AE%9D%E4%BC%A0%E5%A5%87.jpg" alt="cover_image">
+                            </figure>
+                        </div>                    </div>
+                </article>
+            </section>
+            <section class="box">
+                <div class="media">
+                    <div class="media-left">
+                        <figure class="image is-48x48">
+                            <img class="is-rounded" src="https://kaffa.im/static/img/kaffa-avatar.png" alt="avatar">
+                        </figure>
+                    </div>
+                    <div class="media-content">
+                        <address>
+                            <span class="author_name">Kaffa</span>
+                        </address>
+                        <div class="block is-size-7">
+                            <time datetime="2024-08-07T11:43:00+08:00"> 2024-08-07 周三</time>
+                            阅读一本书籍
+                        </div>
+                    </div>
+                </div>
+                <div class="block is-size-6 mx-2 my-2">
                     <p class="first last">刷过的技术类书籍</p>
 
                 </div>
@@ -1127,59 +1173,6 @@ https://kaffa.im/things/category/tag/category/the-structure-of-scientific-revolu
                         </div>                    </div>
                 </article>
             </section>
-            <section class="box">
-                <div class="media">
-                    <div class="media-left">
-                        <figure class="image is-48x48">
-                            <img class="is-rounded" src="https://kaffa.im/static/img/kaffa-avatar.png" alt="avatar">
-                        </figure>
-                    </div>
-                    <div class="media-content">
-                        <address>
-                            <span class="author_name">Kaffa</span>
-                        </address>
-                        <div class="block is-size-7">
-                            <time datetime="2024-07-07T00:31:00+08:00"> 2024-07-07 周日</time>
-                            阅读一本书籍
-                        </div>
-                    </div>
-                </div>
-                <div class="block is-size-6 mx-2 my-2">
-                    <p class="first last">记录以为你避坑。</p>
-
-                </div>
-                <div class="article_tri">
-                </div>
-                <article class="box">
-                    <h2 class="title is-6">
-                        <a href="./one-year-of-work-makes-a-difference-problem-solving.html" rel="bookmark"
-                           title="「工作一年拉开差距：问题解决」的永久链接">工作一年拉开差距：问题解决</a>
-                    </h2>
-                    <div class="media">
-                        <div class="media-content">
-                            <div class="is-size-7">
-                                    ◆新人快速职业化的20个关键技巧！
-◆丛书销量超160万册！
-◆顾彼思商学院连续十年霸榜《日经职业杂志》商学院评选榜单！
-◆被2900家以上企业引入，世界500强高管也在用！
-◆面对突发问题，你应该如何找出影响因素并分析？
-◆如何向领导汇报问题并给出解决方案？
-◆如何梳理项目已有进程并向前推进？
-◆【找到问题】【解决问题】【解决问题的窍门】
-◆翻开本书，工作一年拉开差距!
-刚工作一年，一遇到问题就想着马上解决？
-总感觉很难找到突发问题背后的原因？
-思考解决方案时，总是依靠偶然想到的措施就行动？
-项目...
-                            </div>
-                        </div>
-<div class="media-right">
-                            <figure class="image" style="max-width: 96px">
-                                <img src="/static/img/book/%E5%B7%A5%E4%BD%9C%E4%B8%80%E5%B9%B4%E6%8B%89%E5%BC%80%E5%B7%AE%E8%B7%9D%EF%BC%9A%E9%97%AE%E9%A2%98%E8%A7%A3%E5%86%B3.jpg" alt="cover_image">
-                            </figure>
-                        </div>                    </div>
-                </article>
-            </section>
 <nav class="pagination is-small box" role="navigation" aria-label="pagination">
     <a class="pagination-previous"
        href="./index5.html" title="Previous">上一页</a>
@@ -1195,7 +1188,7 @@ https://kaffa.im/things/category/tag/category/the-structure-of-scientific-revolu
             <section class="box">
                 <h3 class="mb-3">目录</h3>
                 <ul>
-                            <li><a href="./category/project.html">项目</a> (4)</li>
+                            <li><a href="./category/project.html">项目</a> (5)</li>
                             <li><a href="./category/development.html">研发</a> (4)</li>
                             <li><a href="./category/programming.html">编程</a> (9)</li>
                             <li><a href="./category/website.html">网站</a> (22)</li>
@@ -1225,7 +1218,7 @@ https://kaffa.im/things/category/tag/category/the-structure-of-scientific-revolu
             <section class="box">
                 <h3 class="mb-3">标签</h3>
                 <div class="tags">
-<a class="tag" href="./tag/weekly.html" title="8">weekly</a><a class="tag" href="./tag/move-place.html" title="6">move-place</a><a class="tag" href="./tag/kaffaweb.html" title="6">kaffaweb</a><a class="tag" href="./tag/alaunch.html" title="5">ALaunch</a><a class="tag" href="./tag/fargo.html" title="5">fargo</a><a class="tag" href="./tag/rust.html" title="5">rust</a><a class="tag" href="./tag/work.html" title="5">work</a><a class="tag" href="./tag/php.html" title="4">php</a><a class="tag" href="./tag/pelican.html" title="4">Pelican</a><a class="tag" href="./tag/restructuredtext.html" title="4">reStructuredText</a><a class="tag" href="./tag/obsidian.html" title="3">Obsidian</a><a class="tag" href="./tag/marketing.html" title="3">marketing</a><a class="tag" href="./tag/ai.html" title="3">ai</a><a class="tag" href="./tag/small-web.html" title="3">small-web</a><a class="tag" href="./tag/html.html" title="3">html</a><a class="tag" href="./tag/zhang-dai.html" title="3">张岱</a><a class="tag" href="./tag/cyber-security.html" title="3">cyber-security</a><a class="tag" href="./tag/css.html" title="3">CSS</a><a class="tag" href="./tag/psychology.html" title="3">Psychology</a><a class="tag" href="./tag/think.html" title="3">think</a>                </div>
+<a class="tag" href="./tag/weekly.html" title="8">weekly</a><a class="tag" href="./tag/kaffaweb.html" title="7">KaffaWeb</a><a class="tag" href="./tag/move-place.html" title="6">move-place</a><a class="tag" href="./tag/alaunch.html" title="5">ALaunch</a><a class="tag" href="./tag/fargo.html" title="5">fargo</a><a class="tag" href="./tag/rust.html" title="5">rust</a><a class="tag" href="./tag/work.html" title="5">work</a><a class="tag" href="./tag/php.html" title="4">php</a><a class="tag" href="./tag/pelican.html" title="4">Pelican</a><a class="tag" href="./tag/restructuredtext.html" title="4">reStructuredText</a><a class="tag" href="./tag/obsidian.html" title="3">Obsidian</a><a class="tag" href="./tag/marketing.html" title="3">marketing</a><a class="tag" href="./tag/ai.html" title="3">ai</a><a class="tag" href="./tag/small-web.html" title="3">small-web</a><a class="tag" href="./tag/html.html" title="3">html</a><a class="tag" href="./tag/zhang-dai.html" title="3">张岱</a><a class="tag" href="./tag/cyber-security.html" title="3">cyber-security</a><a class="tag" href="./tag/css.html" title="3">CSS</a><a class="tag" href="./tag/psychology.html" title="3">Psychology</a><a class="tag" href="./tag/think.html" title="3">think</a>                </div>
                 <p class="is-primary mt-3"><a href=".tags.html" title="所有标签">更多 ...</a></p>
             </section>
 

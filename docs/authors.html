@@ -33,6 +33,19 @@
             href="https://kaffa.im/feed.xml"
             type="application/rss+xml" rel="alternate" title="Kaffa.im Full RSS Feed"/>
 
+
+    <script>
+        (function () {
+            var theme = null;
+            try {
+                theme = window.localStorage.getItem("bulma-theme");
+            } catch (e) {
+            }
+            if (theme === "dark" || theme === "light") {
+                document.documentElement.setAttribute("data-theme", theme);
+            }
+        })();
+    </script>
 </head>
 <body>
 <header>
@@ -137,6 +150,12 @@
                             </span>
                             <span>暗月</span>
                         </button>
+                        <button data-scheme="system" class="bd-nav-item is-system" aria-label="System mode">
+                            <span class="icon">
+                                <i class="fa fa-adjust" aria-hidden="true"></i>
+                            </span>
+                            <span>跟随</span>
+                        </button>
                     </div>
                 </div>
 
@@ -159,7 +178,7 @@
 <main class="pb-4">
     <h1>Authors on <span class="is-italic author_name">Kaffa</span>.im</h1>
     <ul>
-        <li><a href="./author/kaffa.html">Kaffa</a> (325)</li>
+        <li><a href="./author/kaffa.html">Kaffa</a> (326)</li>
         <li><a href="./author/kirt.html">Kirt</a> (2)</li>
     </ul>
 </main>
