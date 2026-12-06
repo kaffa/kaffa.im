@@ -3,59 +3,77 @@
     --font-family-sans: "LXGW WenKai", SimSun-ExtB, sans-serif;
     --font-family-mono: monaco, "Consolas", "Lucida Console", monospace;
     */
-    --c-header-bg: hsl(0, 0%, 96%);
-    --c-header-bd: hsl(0, 0%, 80%);
-    --c-logo: hsl(0, 0%, 20%);
-    --c-shadow: hsl(0, 0%, 100%);
-    --c-nav-bg: hsl(0, 0%, 96%);
-    --c-nav-bd: hsl(0, 0%, 79%);
-    --c-main-bg: hsl(0, 0%, 86%);
-    /*
+    /* 20261207 修改：天空在上 —— hero 天蓝色；雪地在下 —— main 为中国古典「雪色」；其余回归冷调雪景体系 */
+    --c-header-bg: hsl(210, 30%, 97%);
+    --c-header-bd: hsl(210, 24%, 84%);
+    --c-logo: hsl(215, 30%, 22%);
+    --c-shadow: hsl(210, 50%, 99%);
+    --c-nav-bg: hsl(210, 30%, 97%);
+    --c-nav-bd: hsl(210, 24%, 83%);
     --c-main-bg: hsl(189, 100%, 97%);
-    */
-    --c-hero-bg: hsl(0, 0%, 100%);
-    --c-title-shadow: hsl(0, 0%, 100%);
-    --media-box-bg-color: hsl(0, 0%, 96%);
-    --c-divider: hsl(0, 0%, 70%);
-    --c-divider-bdt: hsl(0, 0%, 86%);
-    --c-text-80: hsl(0, 0%, 80%);
-    --c-text-20: hsl(0, 0%, 20%);
-    --c-text-bg-80: hsl(0, 0%, 80%);
-    --c-text-bg-20: hsl(0, 0%, 20%);
-    --c-text-60: hsl(0, 0%, 40%);
-    --c-link: hsl(0, 0%, 0%);
-    --c-link-bdb: hsl(0, 0%, 40%);
-    --c-box-bg: hsl(0, 0%, 100%);
-    --c-box-inner-bg: hsl(0, 0%, 96%);
+    --c-hero-bg: hsl(203, 60%, 90%);
+    --c-hero-grad: linear-gradient(180deg, hsl(204, 70%, 84%) 0%, hsl(202, 52%, 93%) 100%);
+    --c-title-shadow: hsl(210, 60%, 99%);
+    --media-box-bg-color: hsl(210, 42%, 97%);
+    --c-divider: hsl(212, 18%, 66%);
+    --c-divider-bdt: hsl(210, 30%, 89%);
+    --c-navbar-divider: hsl(210, 24%, 85%);
+    --c-text-80: hsl(212, 22%, 76%);
+    --c-text-20: hsl(216, 32%, 17%);
+    --c-text-bg-80: hsl(212, 22%, 76%);
+    --c-text-bg-20: hsl(216, 32%, 17%);
+    --c-text-60: hsl(214, 16%, 42%);
+    --c-link: hsl(216, 45%, 12%);
+    --c-link-bdb: hsl(214, 22%, 44%);
+    --c-box-bg: hsl(210, 55%, 99%);
+    --c-box-inner-bg: hsl(210, 35%, 96%);
     --img-dxl: 0%;
+    /* 20261207 添加：Bulma 主色改为头像同源的焦糖橘棕，与雪地冷暖互补 */
+    --bulma-primary-h: 24deg;
+    --bulma-primary-s: 62%;
+    --bulma-primary-l: 44%;
+    --bulma-primary-rgb: 182,98,43;
+    --bulma-link-h: 24deg;
+    --bulma-link-s: 62%;
+    --bulma-link-l: 44%;
     color-scheme: light;
 }
 
 /* 20261206 添加：跟随系统暗色，与 bulma 的 media query 层对齐 */
 @media (prefers-color-scheme: dark) {
     :root {
-        --c-header-bg: hsl(0, 0%, 4%);
-        --c-header-bd: hsl(0, 0%, 20%);
-        --c-logo: hsl(0, 0%, 80%);
-        --c-shadow: hsl(0, 0%, 0%);
-        --c-nav-bg: hsl(0, 0%, 4%);
-        --c-nav-bd: hsl(0, 0%, 21%);
-        --c-main-bg: hsl(0, 0%, 14%);
-        --c-hero-bg: hsl(0, 0%, 0%);
-        --c-title-shadow: hsl(0, 0%, 0%);
-        --media-box-bg-color: hsl(0, 0%, 4%);
-        --c-divider: hsl(0, 0%, 30%);
-        --c-divider-bdt: hsl(0, 0%, 14%);
-        --c-text-80: hsl(0, 0%, 20%);
-        --c-text-20: hsl(0, 0%, 80%);
-        --c-text-bg-80: hsl(0, 0%, 20%);
-        --c-text-bg-20: hsl(0, 0%, 80%);
-        --c-text-60: hsl(0, 0%, 60%);
-        --c-link: hsl(0, 0%, 100%);
-        --c-link-bdb: hsl(0, 0%, 60%);
-        --c-box-bg: hsl(0, 0%, 0%);
-        --c-box-inner-bg: hsl(0, 0%, 7%);
+        --c-header-bg: hsl(216, 32%, 5%);
+        --c-header-bd: hsl(215, 22%, 19%);
+        --c-logo: hsl(210, 28%, 84%);
+        --c-shadow: hsl(217, 42%, 4%);
+        --c-nav-bg: hsl(216, 32%, 5%);
+        --c-nav-bd: hsl(215, 22%, 20%);
+        --c-main-bg: hsl(216, 30%, 11%);
+        --c-hero-bg: hsl(214, 50%, 12%);
+        --c-hero-grad: linear-gradient(180deg, hsl(212, 52%, 9%) 0%, hsl(215, 40%, 14%) 100%);
+        --c-title-shadow: hsl(217, 42%, 4%);
+        --media-box-bg-color: hsl(216, 32%, 6%);
+        --c-divider: hsl(215, 16%, 30%);
+        --c-divider-bdt: hsl(216, 24%, 15%);
+        --c-navbar-divider: hsl(215, 20%, 32%);
+        --c-text-80: hsl(215, 20%, 22%);
+        --c-text-20: hsl(210, 28%, 86%);
+        --c-text-bg-80: hsl(215, 20%, 22%);
+        --c-text-bg-20: hsl(210, 28%, 86%);
+        --c-text-60: hsl(213, 14%, 60%);
+        --c-link: hsl(210, 45%, 96%);
+        --c-link-bdb: hsl(212, 20%, 55%);
+        --c-box-bg: hsl(217, 42%, 4%);
+        --c-box-inner-bg: hsl(216, 28%, 8%);
         --img-dxl: 100%;
+        /* 20261207 添加：暗色下提亮焦糖主色，保证深底可读 */
+        --bulma-primary-h: 26deg;
+        --bulma-primary-s: 72%;
+        --bulma-primary-l: 58%;
+        --bulma-primary-rgb: 225,138,71;
+        --bulma-link-h: 26deg;
+        --bulma-link-s: 72%;
+        --bulma-link-l: 58%;
         color-scheme: dark;
     }
 }
@@ -63,55 +81,75 @@
 /* 20261206 添加：显式亮色覆盖系统偏好，与 :root 保持一致 */
 [data-theme=light],
 .theme-light {
-    --c-header-bg: hsl(0, 0%, 96%);
-    --c-header-bd: hsl(0, 0%, 80%);
-    --c-logo: hsl(0, 0%, 20%);
-    --c-shadow: hsl(0, 0%, 100%);
-    --c-nav-bg: hsl(0, 0%, 96%);
-    --c-nav-bd: hsl(0, 0%, 79%);
-    --c-main-bg: hsl(0, 0%, 86%);
-    --c-hero-bg: hsl(0, 0%, 100%);
-    --c-title-shadow: hsl(0, 0%, 100%);
-    --media-box-bg-color: hsl(0, 0%, 96%);
-    --c-divider: hsl(0, 0%, 70%);
-    --c-divider-bdt: hsl(0, 0%, 86%);
-    --c-text-80: hsl(0, 0%, 80%);
-    --c-text-20: hsl(0, 0%, 20%);
-    --c-text-bg-80: hsl(0, 0%, 80%);
-    --c-text-bg-20: hsl(0, 0%, 20%);
-    --c-text-60: hsl(0, 0%, 40%);
-    --c-link: hsl(0, 0%, 0%);
-    --c-link-bdb: hsl(0, 0%, 40%);
-    --c-box-bg: hsl(0, 0%, 100%);
-    --c-box-inner-bg: hsl(0, 0%, 96%);
+    --c-header-bg: hsl(210, 30%, 97%);
+    --c-header-bd: hsl(210, 24%, 84%);
+    --c-logo: hsl(215, 30%, 22%);
+    --c-shadow: hsl(210, 50%, 99%);
+    --c-nav-bg: hsl(210, 30%, 97%);
+    --c-nav-bd: hsl(210, 24%, 83%);
+    --c-main-bg: hsl(189, 100%, 97%);
+    --c-hero-bg: hsl(203, 60%, 90%);
+    --c-hero-grad: linear-gradient(180deg, hsl(204, 70%, 84%) 0%, hsl(202, 52%, 93%) 100%);
+    --c-title-shadow: hsl(210, 60%, 99%);
+    --media-box-bg-color: hsl(210, 42%, 97%);
+    --c-divider: hsl(212, 18%, 66%);
+    --c-divider-bdt: hsl(210, 30%, 89%);
+    --c-navbar-divider: hsl(210, 24%, 85%);
+    --c-text-80: hsl(212, 22%, 76%);
+    --c-text-20: hsl(216, 32%, 17%);
+    --c-text-bg-80: hsl(212, 22%, 76%);
+    --c-text-bg-20: hsl(216, 32%, 17%);
+    --c-text-60: hsl(214, 16%, 42%);
+    --c-link: hsl(216, 45%, 12%);
+    --c-link-bdb: hsl(214, 22%, 44%);
+    --c-box-bg: hsl(210, 55%, 99%);
+    --c-box-inner-bg: hsl(210, 35%, 96%);
     --img-dxl: 0%;
+    /* 20261207 添加：Bulma 主色改为头像同源的焦糖橘棕，与雪地冷暖互补 */
+    --bulma-primary-h: 24deg;
+    --bulma-primary-s: 62%;
+    --bulma-primary-l: 44%;
+    --bulma-primary-rgb: 182,98,43;
+    --bulma-link-h: 24deg;
+    --bulma-link-s: 62%;
+    --bulma-link-l: 44%;
     color-scheme: light;
 }
 
 [data-theme=dark],
 .theme-dark {
-    --c-header-bg: hsl(0, 0%, 4%);
-    --c-header-bd: hsl(0, 0%, 20%);
-    --c-logo: hsl(0, 0%, 80%);
-    --c-shadow: hsl(0, 0%, 0%);
-    --c-nav-bg: hsl(0, 0%, 4%);
-    --c-nav-bd: hsl(0, 0%, 21%);
-    --c-main-bg: hsl(0, 0%, 14%);
-    --c-hero-bg: hsl(0, 0%, 0%);
-    --c-title-shadow: hsl(0, 0%, 0%);
-    --media-box-bg-color: hsl(0, 0%, 4%);
-    --c-divider: hsl(0, 0%, 30%);
-    --c-divider-bdt: hsl(0, 0%, 14%);
-    --c-text-80: hsl(0, 0%, 20%);
-    --c-text-20: hsl(0, 0%, 80%);
-    --c-text-bg-80: hsl(0, 0%, 20%);
-    --c-text-bg-20: hsl(0, 0%, 80%);
-    --c-text-60: hsl(0, 0%, 60%);
-    --c-link: hsl(0, 0%, 100%);
-    --c-link-bdb: hsl(0, 0%, 60%);
-    --c-box-bg: hsl(0, 0%, 0%);
-    --c-box-inner-bg: hsl(0, 0%, 7%);
+    --c-header-bg: hsl(216, 32%, 5%);
+    --c-header-bd: hsl(215, 22%, 19%);
+    --c-logo: hsl(210, 28%, 84%);
+    --c-shadow: hsl(217, 42%, 4%);
+    --c-nav-bg: hsl(216, 32%, 5%);
+    --c-nav-bd: hsl(215, 22%, 20%);
+    --c-main-bg: hsl(216, 30%, 11%);
+    --c-hero-bg: hsl(214, 50%, 12%);
+    --c-hero-grad: linear-gradient(180deg, hsl(212, 52%, 9%) 0%, hsl(215, 40%, 14%) 100%);
+    --c-title-shadow: hsl(217, 42%, 4%);
+    --media-box-bg-color: hsl(216, 32%, 6%);
+    --c-divider: hsl(215, 16%, 30%);
+    --c-divider-bdt: hsl(216, 24%, 15%);
+    --c-navbar-divider: hsl(215, 20%, 32%);
+    --c-text-80: hsl(215, 20%, 22%);
+    --c-text-20: hsl(210, 28%, 86%);
+    --c-text-bg-80: hsl(215, 20%, 22%);
+    --c-text-bg-20: hsl(210, 28%, 86%);
+    --c-text-60: hsl(213, 14%, 60%);
+    --c-link: hsl(210, 45%, 96%);
+    --c-link-bdb: hsl(212, 20%, 55%);
+    --c-box-bg: hsl(217, 42%, 4%);
+    --c-box-inner-bg: hsl(216, 28%, 8%);
     --img-dxl: 100%;
+    /* 20261207 添加：暗色下提亮焦糖主色，保证深底可读 */
+    --bulma-primary-h: 26deg;
+    --bulma-primary-s: 72%;
+    --bulma-primary-l: 58%;
+    --bulma-primary-rgb: 225,138,71;
+    --bulma-link-h: 26deg;
+    --bulma-link-s: 72%;
+    --bulma-link-l: 58%;
     color-scheme: dark;
 }
 
@@ -128,10 +166,16 @@
 }
 /*~ divider */
 
+/* 20261207 添加：navbar 下拉分隔线默认色（96% 灰）在雪白下拉背景上几乎不可见，改用专用分隔色 */
+.navbar-divider {
+    background-color: var(--c-navbar-divider) !important;
+}
 
-a:not(.navbar a):not(.menu a):not(.nav a):not(.tag):not(.breadcrumb a),
-a:not(.navbar a):not(.menu a):not(.nav a):not(.tag):not(.breadcrumb a):visited,
-a:not(.navbar a):not(.menu a):not(.nav a):not(.tag):not(.breadcrumb a):hover {
+
+/* 20261207 修改：排除按钮与整卡链接，避免药丸按钮/卡片底部被文字链接的虚线划线污染 */
+a:not(.navbar a):not(.menu a):not(.nav a):not(.tag):not(.breadcrumb a):not(.button):not(.card-link),
+a:not(.navbar a):not(.menu a):not(.nav a):not(.tag):not(.breadcrumb a):not(.button):not(.card-link):visited,
+a:not(.navbar a):not(.menu a):not(.nav a):not(.tag):not(.breadcrumb a):not(.button):not(.card-link):hover {
     color: var(--c-link);
     padding-bottom: 1px;
     margin-bottom: -1px;
@@ -159,6 +203,7 @@ main {
 }
 section.hero {
     background-color: var(--c-hero-bg) !important;
+    background-image: var(--c-hero-grad);
 }
 /* 20261205 添加：hero 图随明暗主题替换，仅对带 ImageDark 元数据的文章生效 */
 [data-theme=dark] .hero-theme-image,

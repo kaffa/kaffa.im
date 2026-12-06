@@ -50,6 +50,29 @@
 </section>
 
 <div class="container is-max-widescreen mt-5">
+    <div class="level mb-3">
+        <h3 class="mb-0">最新动态</h3>
+        <a class="button is-rounded is-small" href="{{ SITEURL }}/timeline.html">全部 →</a>
+    </div>
+    <div class="columns">
+        {% for article in articles[:2] %}
+        <div class="column is-6">
+            <a class="card-link" href="{{ SITEURL }}/{{ article.url }}" style="color: inherit; display: block; height: 100%;">
+                <section class="box" style="height: 100%;">
+                    <div class="is-size-7 has-text-grey mb-2">
+                        <time datetime="{{ article.date.isoformat() }}">{{ article.locale_date }}</time>
+                        · {{ CATEGORY_DICT[article.category]['name'] }}
+                    </div>
+                    <p class="has-text-weight-bold mb-2">{{ article.title|striptags|truncate(28) }}</p>
+                    <div class="is-size-7">{{ article.summary|striptags|truncate(56) }}</div>
+                </section>
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<div class="container is-max-widescreen mt-5">
     <div class="columns is-variable is-3">
         {% for group_name, slugs in groups %}
         <div class="column">
@@ -73,29 +96,6 @@
                     {% endfor %}
                 {% endfor %}
             </section>
-        </div>
-        {% endfor %}
-    </div>
-</div>
-
-<div class="container is-max-widescreen mt-5">
-    <div class="level mb-3">
-        <h3 class="mb-0">最新动态</h3>
-        <a class="is-size-7" href="{{ SITEURL }}/timeline.html">全部 →</a>
-    </div>
-    <div class="columns">
-        {% for article in articles[:4] %}
-        <div class="column is-3">
-            <a href="{{ SITEURL }}/{{ article.url }}" style="color: inherit; display: block; height: 100%;">
-                <section class="box" style="height: 100%;">
-                    <div class="is-size-7 has-text-grey mb-2">
-                        <time datetime="{{ article.date.isoformat() }}">{{ article.locale_date }}</time>
-                        · {{ CATEGORY_DICT[article.category]['name'] }}
-                    </div>
-                    <p class="has-text-weight-bold mb-2">{{ article.title|striptags|truncate(28) }}</p>
-                    <div class="is-size-7">{{ article.summary|striptags|truncate(56) }}</div>
-                </section>
-            </a>
         </div>
         {% endfor %}
     </div>

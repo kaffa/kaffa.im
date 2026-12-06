@@ -16,18 +16,23 @@ import comments
 
 AUTHOR = 'Kaffa'
 AUTHOR_NAME = 'Kaffa'
+GENERATOR = 'EverEdit, Emacs, PyCharm Community Edition'
 SITENAME = '<span class="is-italic author_name">Kaffa</span>.im'
-SITESUBTITLE = ''  # 'Kunnect Adventures & Fun'
 
-MANTRA = '<span class="has-text-grey is-size-6"><span class="is-italic author_name">K</span>unnect</span>'\
-         '<sup class="has-text-grey is-size-7">'\
-         '  <span class="is-italic author_name">a</span>dventures & <span class="is-italic author_name">f</span>un'\
-         '</sup>'
+# 1.0: 'Keep Agile & Free'
+# 2.0: 'Kunnect Adventures & Fun',
+# 3.0: 'Kultivate A Forest',
+SITESUBTITLE = ''
+MANTRA = ('<span class="has-text-grey is-size-6">'
+          '  <span class="is-italic author_name">K</span>ultivate'
+          '</span>'
+          '<sup class="has-text-grey is-size-7">'
+          '  <span class="is-italic author_name">a </span>'
+          '  <span class="is-italic author_name">F</span>orest'
+          '</sup>')
 AUTHOR_INTRO = '探索人生，分享意趣。'
-
 SITEURL = 'https://kaffa.im'
 TIMEZONE = 'Asia/Shanghai'
-
 GITHUB_URL = 'http://github.com/kaffa/'
 
 PATH = 'content'
@@ -48,9 +53,10 @@ RSS_FEED_SUMMARY_ONLY = True
 # Blogroll
 LINKS = [
     {'group': '数字花园', 'items': (
-        ('仿生猫不会梦见电子猫粮', 'https://jefftay.com/'),
-        ('MemEX', 'https://note.justgoidea.com/'),
-        ('蓝星梦寻', 'https://coffee.kaffa.im/'),)},
+        ('按钮与磁带', 'https://jefftay.com/'),
+        ('MemEX', 'https://justgoidea.com/'),
+        ('蓝星梦寻', 'https://coffee.kaffa.im/'),
+        ('欧雷流', 'https://ourai.ws/'),)},
     {'group': '园艺先驱', 'items': (
         ('EastGate Garden', 'https://www.eastgate.com/garden/Enter.html'),
         ('Evergreen Notes', 'http://andymatuschak.org'),
