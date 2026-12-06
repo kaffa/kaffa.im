@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}{{ SITENAME|striptags }} - 系列 · {{ series_item.name }}{% endblock %}
+
+{% block content %}
+
+<section class="hero" style="min-height: 200px; box-shadow: 0 1px 2px 0 rgba(0,0,0,0.22);">
+    <div class="hero-body py-6">
+        <p class="title is-4 has-text-centered is-italic author_name">{{ series_item.name }}</p>
+        <p class="is-size-6 has-text-centered has-text-grey">{{ series_item.intro }}</p>
+        <p class="is-size-7 has-text-centered has-text-grey-light mt-2">共 {{ series_articles|length }} 篇</p>
+        <div class="has-text-centered mt-3">
+            <a class="is-size-7 mr-4" href="{{ SITEURL }}/series.html">← 全部系列</a>
+            <a class="is-size-7" href="{{ SITEURL }}/">返回门厅</a>
+        </div>
+    </div>
+</section>
+
+<div class="container is-max-desktop mt-4">
+    <div class="columns">
+        <div class="column is-8 is-offset-2">
+            {% for article in series_articles %}
+            <section class="box">
+                <div class="media">
+                    <div class="media-left">
+                        <figure class="image is-48x48">
+                            <img class="is-rounded" src="{{ AVATAR_URL }}" alt="avatar">
+                        </figure>
+                    </div>
+                    <div class="media-content">
+                        <address>
+                            {% for author in article.authors %}
+                            <span class="author_name">{{ author }}</span>
+                            {% endfor %}
+                        </address>
+                        <div class="block is-size-7">
+                            <time datetime="{{ article.date.isoformat() }}"> {{ article.locale_date }}</time>
+                            {{ CATEGORY_DICT[article.category]['moment'] }}
+                        </div>
+                    </div>
+                </div>
+                <div class="block is-size-6 mx-2 my-2">
+                    {{ article.summary }}
+                </div>
+                <div class="article_tri">
+                </div>
+                <article class="box">
+                    <h2 class="title is-6">
+                        <a href="{{ SITEURL }}/{{ article.url }}" rel="bookmark"
+                           title="「{{ article.title|striptags }}」的永久链接">{{ article.title }}</a>
+                    </h2>
+                    <div class="media">
+                        <div class="media-content">
+                            <div class="is-size-7">
+                                {% if article.subject is defined %}
+                                    {{ article.subject.brief|truncate }}
+                                {% elif article.brief %}
+                                <sup class="is-size-1 has-text-grey-light"
+                                     style="font-family: 'Times New Roman';
+                                            display: inline-block;
+                                            margin: -30px 0 -10px 0;"
+                                >“</sup>{{ article.brief }}
+                                {% endif %}
+                            </div>
+                        </div>
+                        {% if article.subject -%}
+                        <div class="media-right">
+                            <figure class="image" style="max-width: 96px">
+                                <img src="{{ article.subject.cover_relative_path|safe }}" alt="cover_image">
+                            </figure>
+                        </div>
+                        {%- elif article.image and not article.image.endswith('/hero.png') -%}
+                        <div class="media-right">
+                            <figure class="image" style="max-width: 96px">
+                                <img src="{{ article.image }}" alt="cover_image">
+                            </figure>
+                        </div>
+                        {%- endif %}
+                    </div>
+                </article>
+            </section>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock content %}

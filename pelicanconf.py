@@ -6,6 +6,7 @@ import inspect
 import urllib.parse
 import os
 import sys
+from datetime import datetime
 from functools import partial
 sys.path.append(os.curdir)
 import projects
@@ -68,6 +69,27 @@ LINKS = [
         ('Hacker News', 'https://news.ycombinator.com/'),
         ('论道', 'https://lundao.pub/'),)},
 ]
+# 20261206 添加：系列（人工策展的内容组），series 插件生成 /series/ 页面，页脚展示入口
+SERIES = [
+    {
+        'name': '软件世界海',
+        'slug': 'software-world-sea',
+        'intro': '记录用过、折腾过的软件与工具。',
+        'articles': (
+            'alaunch-your-first-productivity-software',
+            'emacs',
+            'feeddemon',
+            'caffeine',
+            'everedit',
+            'db-service',
+            'solution-to-obsidian-black-background-window-problem',
+            'solution-to-obsidian-advanced-tables-not-display-problem',
+            'clear-the-301-automatic-redirection-to-https-cache-of-microsoft-edge',
+            'nextcloud-one-stop-personal-data-sync',
+        ),
+    },
+]
+
 CATEGORY_LINKS = {
     'project': [],
     'development': [],
@@ -99,6 +121,17 @@ SOCIAL = (('My GitHub', 'https://github.com/kaffa'),)
 
 DEFAULT_PAGINATION = 12
 
+# 20261206 添加：构建时刻，统计页据此计算本年/本月更新数与年更均量
+BUILD_NOW = datetime.now()
+
+# 20261206 添加：3.0 门厅改版，index 不再分页，时间流由 /timeline.html 承接
+# 20261206 修改：直出模板增加 stats 统计页
+DIRECT_TEMPLATES = ['index', 'timeline', 'tags', 'categories', 'authors', 'archives', 'stats']
+TIMELINE_SAVE_AS = 'timeline.html'
+TIMELINE_URL = 'timeline.html'
+# index 退出分页；tag/category/author 保持默认分页，历史分页 URL 不变
+PAGINATED_TEMPLATES = {'timeline': None, 'tag': None, 'category': None, 'author': None}
+
 # Uncomment following line if you want document-relative URLs when developing
 RELATIVE_URLS = True
 
@@ -126,7 +159,9 @@ PLUGINS = [
     'plantuml',
     'featured_image',
     'kaffapod',
-    'followclaim'
+    'followclaim',
+    'pager_stub',
+    'series'
     # 'statics',
     # 'minify'
     # 'gravatar',
@@ -150,6 +185,13 @@ SITEMAP = {
         'tag/',
         'category/'
     ]
+}
+
+# plugin: pager_stub
+# 20261206 添加：旧首页分页 index2..N 跳转到时间流对应页
+PAGER_STUB = {
+    'enabled': True,
+    'target': '/timeline{n}.html',
 }
 
 # plugin: kaffapod
@@ -217,6 +259,8 @@ mailto_email = urllib.parse.quote('admin@kaffa.im')
 mailto_subject = urllib.parse.quote('网站反馈')
 mailto_body = urllib.parse.quote('提示：可反馈“在什么场景下，做什么操作时，遇到什么问题。”')
 mailto = f'mailto:{mailto_email}?subject={mailto_subject}&body={mailto_body}'
+# 20261206 添加：模板上下文只透传大写设置键，供页脚「网站反馈」使用
+MAILTO = mailto
 
 # menu
 MENUITEMS = (

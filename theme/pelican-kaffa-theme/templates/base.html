@@ -68,6 +68,7 @@
             href="{{ FEED_DOMAIN }}/{% if TAG_FEED_RSS_URL %}{{ TAG_FEED_RSS_URL.format(slug=tag.slug) }}{% else %}{{ TAG_FEED_RSS.format(slug=tag.slug) }}{% endif %}"
             type="application/rss+xml" rel="alternate" title="{{ SITENAME|striptags }} Tags RSS Feed"/>
     {% endif %}
+    <link rel="me" href="https://amber.pub/u/kaffa" />
     {% endblock head %}
 
     {% if JAVASCRIPT_HEAD %}
@@ -200,22 +201,111 @@
     {% endblock %}
 </main>
 <footer class="footer is-max-widescreen">
-    <div class="content has-text-centered">
-        版权所有 &copy; 2018-2024 <strong><a href="{{ SITEURL }}">{{ SITENAME }}</a></strong> 诚心良品 开放质造
-        <p>
-            本站内容采用<a href="http://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY NC SA 4.0</a>许可证
-        </p>
-        <p>
-            <a href="https://www.foreverblog.cn/" target="_blank" class="mr-3">
-                <img src="https://img.foreverblog.cn/logo_en_default.png" alt="" style="width:auto;height:24px;">
-            </a>
-            <a href="https://www.boyouquan.com/planet-shuttle" target="_blank" class="mr-3">
-                <img src="https://www.boyouquan.com/assets/images/sites/logo/planet-shuttle.png" alt="" style="width:auto;height:24px;">
-            </a>
-            <a href="https://www.travellings.cn/go.html" target="_blank" rel="noopener" title="开往-友链接力">
-                <img src="https://www.travellings.cn/assets/logo.svg" alt="开往-友链接力" style="width:auto;height:24px;">
-            </a>
-        </p>
+    <!-- 20261206 修改：页脚加高，作为站点导航的第三层 -->
+    <div class="container is-max-widescreen">
+        <div class="columns is-variable is-5 footer-nav">
+            <div class="column is-4">
+                <h4 class="footer-heading">标签</h4>
+                <div class="tags">
+                    {% for tag, tag_articles in tags|sort_by_article_count %}
+                    {% if loop.index <= 16 %}
+                    <a class="tag" href="{{ SITEURL }}/{{ tag.url }}" title="{{ tag_articles|count }}">{{ tag }}</a>
+                    {% endif %}
+                    {% endfor %}
+                </div>
+            </div>
+            <div class="column is-2">
+                <h4 class="footer-heading">系列</h4>
+                <ul class="footer-list">
+                    {% for s in SERIES %}
+                    <li>
+                        <a href="{{ SITEURL }}/series/{{ s.slug }}.html">{{ s.name }}</a>
+                        <span class="has-text-grey-light is-size-7 ml-1">{{ s.articles|length }}</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+                <a class="is-size-7 has-text-grey" href="{{ SITEURL }}/series.html">全部系列 →</a>
+            </div>
+            <div class="column is-3">
+                <h4 class="footer-heading">分类</h4>
+                <p class="is-size-7 footer-tags">
+                    {% for category, cat_articles in categories %}
+                    <span class="footer-cat"><a class="has-text-grey" href="{{ SITEURL }}/{{ category.url }}">{{ CATEGORY_DICT[category.slug]['name'] if category.slug in CATEGORY_DICT else category }}</a><span class="has-text-grey-light">({{ cat_articles|count }})</span></span>
+                    {% endfor %}
+                </p>
+            </div>
+            <div class="column is-3">
+                <h4 class="footer-heading">统计</h4>
+                {% if articles %}
+                {% set this_year_count = articles|selectattr('date.year', 'equalto', BUILD_NOW.year)|list|length %}
+                <ul class="footer-list is-size-7">
+                    <li>内容存量 <span class="has-text-weight-bold">{{ articles|length }}</span> 篇</li>
+                    <li>{{ BUILD_NOW.year }} 年更新 <span class="has-text-weight-bold">{{ this_year_count }}</span> 篇</li>
+                </ul>
+                {% endif %}
+                <a class="is-size-7 has-text-grey" href="{{ SITEURL }}/stats.html">查看统计 →</a>
+            </div>
+        </div>
+        <div class="columns is-variable is-5 footer-nav">
+            <div class="column is-5">
+                <h4 class="footer-heading">链接</h4>
+                <div class="columns is-mobile">
+                    {% for group in LINKS if group.group != '收录' %}
+                    <div class="column is-size-7">
+                        <p class="has-text-grey-light mb-1">{{ group.group }}</p>
+                        {% for name, url in group['items'] %}
+                        <p><a class="has-text-grey" target="_blank" href="{{ url }}">{{ name }}</a></p>
+                        {% endfor %}
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            <div class="column is-4">
+                <h4 class="footer-heading">友邻</h4>
+                <p class="is-size-7">
+                    {% for friend in FRIENDS %}
+                    <a class="has-text-grey mr-3" target="_blank" href="{{ friend.URL }}" title="{{ friend.Intro }}">{{ friend.Name }}</a>
+                    {% endfor %}
+                </p>
+            </div>
+            <div class="column is-3">
+                <h4 class="footer-heading">收录</h4>
+                {% for group in LINKS if group.group == '收录' %}
+                <p class="is-size-7">
+                    {% for name, url in group['items'] %}
+                    <a class="has-text-grey mr-3" target="_blank" href="{{ url }}">{{ name }}</a>
+                    {% endfor %}
+                </p>
+                {% endfor %}
+            </div>
+        </div>
+        <div class="has-text-centered is-size-7 mt-3">
+            <a class="has-text-grey mx-2" href="{{ MAILTO }}">网站反馈</a>
+            <span class="has-text-grey-light">·</span>
+            <a class="has-text-grey mx-2" href="{{ SITEURL }}/pages/privacy.html">隐私策略</a>
+            <span class="has-text-grey-light">·</span>
+            <a class="has-text-grey mx-2" href="{{ SITEURL }}/pages/request.html">向我提需求</a>
+        </div>
+        <div class="content has-text-centered mt-4">
+            版权所有 &copy; 2018-2024 <strong><a href="{{ SITEURL }}">{{ SITENAME }}</a></strong> 诚心良品 开放质造
+            <p>
+                本站内容采用<a href="http://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY NC SA 4.0</a>许可证
+            </p>
+            <p>
+                <a href="https://www.foreverblog.cn/" target="_blank" class="mr-3">
+                    <img src="https://img.foreverblog.cn/logo_en_default.png" alt="" style="width:auto;height:24px;">
+                </a>
+                <a href="https://www.boyouquan.com/planet-shuttle" target="_blank" class="mr-3">
+                    <img src="https://www.boyouquan.com/assets/images/sites/logo/planet-shuttle.png" alt="" style="width:auto;height:24px;">
+                </a>
+                <a href="https://www.travellings.cn/go.html" target="_blank" rel="noopener" title="开往-友链接力">
+                    <img src="https://www.travellings.cn/assets/logo.svg" alt="开往-友链接力" style="width:auto;height:24px;">
+                </a>
+                <a href="https://amber.pub/u/kaffa" target="_blank" rel="noopener">
+                    <img src="https://amber.pub/api/badge/kaffa?theme=light" alt="Amber 琥珀 @kaffa" height="28" />
+                </a>
+            </p>
+        </div>
     </div>
 </footer>
 

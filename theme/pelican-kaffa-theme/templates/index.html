@@ -1,54 +1,12 @@
 {% extends "base.html" %}
 {% block content %}
 
-{% set ns = namespace() %}
-
-{% set ns.note_num = 0 %}
-
-{% set ns.article_num = 0 %}
-{% set ns.software_num = 0 %}
-{% set ns.weekly_num = 0 %}
-{% set ns.book_list_num = 0 %}
-
-{% set ns.book_num = 0 %}
-{% set ns.movie_num = 0 %}
-{% set ns.music_num = 0 %}
-{% set ns.things_num = 0 %}
-
-{% for category, articles in categories|sort %}
-    {% for article in articles %}
-        {% if category in ('website', 'reading', 'digital',) %}
-            {% set ns.note_num = ns.note_num + 1 %}
-        {% elif category == 'article' %}
-            {% set ns.article_num = ns.article_num + 1 %}
-            {% elif category == 'software' %}
-            {% set ns.software_num = ns.software_num + 1 %}
-            {% elif category == 'weekly' %}
-            {% set ns.weekly_num = ns.weekly_num + 1 %}
-            {% elif category == 'book-list' %}
-            {% set ns.book_list_num = ns.book_list_num + 1 %}
-        {% elif category == 'book' %}
-            {% set ns.book_num = ns.book_num + 1 %}
-            {% elif category == 'movie' %}
-            {% set ns.movie_num = ns.movie_num + 1 %}
-            {% elif category == 'music' %}
-            {% set ns.music_num = ns.music_num + 1 %}
-            {% elif category == 'things' %}
-            {% set ns.things_num = ns.things_num + 1 %}
-        {% endif %}
-    {% endfor %}
-{% endfor %}
-
-{% set moments_num = ns.note_num
-    + ns.article_num
-    + ns.software_num
-    + ns.weekly_num
-    + ns.book_list_num
-    + ns.book_num
-    + ns.movie_num
-    + ns.music_num
-    + ns.things_num
-%}
+{% set groups = [
+    ('专栏', ['project', 'development', 'programming']),
+    ('笔记', ['website', 'reading', 'digital', 'words']),
+    ('创作', ['article', 'software', 'book-list', 'weekly']),
+    ('我的', ['book', 'movie', 'music', 'things']),
+] %}
 
 <section class="hero" style="min-height: 400px; box-shadow: 0 1px 2px 0 rgba(0,0,0,0.22);">
     <div class="hero-body">
@@ -59,10 +17,7 @@
             {{ AUTHOR_NAME }}
         </div>
         <p class="is-size-6 has-text-centered has-text-grey my-3">{{ AUTHOR_INTRO }}</p>
-        <div class="container is-max-desktop">
-            <div class="is-divider" data-content="North"></div>
-        </div>
-        <nav class="level is-mobile container is-max-desktop">
+        <nav class="level is-mobile container is-max-desktop mt-5">
             <div class="level-item has-text-centered">
                 <div>
                     <p class="heading">项目</p>
@@ -71,8 +26,8 @@
             </div>
             <div class="level-item has-text-centered">
                 <div>
-                    <p class="heading">动态</p>
-                    <p class="title">{{ moments_num }}</p>
+                    <p class="heading">内容</p>
+                    <p class="title">{{ articles|length }}</p>
                 </div>
             </div>
             <div class="level-item has-text-centered">
@@ -88,314 +43,85 @@
                 </div>
             </div>
         </nav>
+        <div class="has-text-centered mt-5">
+            <a class="button is-rounded" href="{{ SITEURL }}/timeline.html">进入时间流 →</a>
+        </div>
     </div>
 </section>
 
-<div class="container is-max-widescreen mt-4">
-    <div class="columns is-variable is-2">
-        <div class="column is-3">
-
-            <section class="box">
-                <h3>项目</h3>
-                <nav class="panel mt-4">
-                    <p class="panel-tabs">
-                        <a title="all" class="is-size-7">所有</a>
-                        <a title="doing" class="is-size-7 is-active">进行中</a>
-                        <a title="done" class="is-size-7">完成</a>
-                        <a title="ready" class="is-size-7">未开始</a>
-                    </p>
-                    {% for p in PROJECTS %}
-                    <a class="panel-block is-active panel-{{ p.Status }}{% if 'doing' != p.Status %} is-hidden{% endif %}">
-                        <div style="width: 100%;">
-                            <strong>{{ p.Name }}</strong>
-                            <strong class="is-pulled-right">{{ 100 * p.Completion }}%</strong>
-                            <p class="subtitle is-7">{{ p.Mantra }}</p>
-                            <progress class="progress is-small" value="{{ 100 * p.Completion }}" max="100" style="width: auto;">
-                                {{ 100 * p.Completion }}%
-                            </progress>
-                        </div>
-                    </a>
-                    {% endfor %}
-                </nav>
-            </section>
-
-            {% if COMMENT_NODES|count > 0 %}
-            <section class="box">
-                <h3 class="mb-3">最新回复</h3>
-                {% for node in COMMENT_NODES %}
-                    {% for edge in node['comments']['edges'] %}
-                    <div class="media">
-                        <div class="media-left">
-                            <figure class="image is-48x48">
-                                <img class="is-rounded" src="{{ edge['node']['author']['avatarUrl'] }}" alt="avatar">
-                            </figure>
-                        </div>
-                        <div class="media-content">
-                            <div class="block is-size-7" style="word-break: break-all">
-                                <a href="{{ SITEURL }}/{{ node['title'] }}" title="点击跳转">{{ edge['node']['body'] }}</a>
-                                <time datetime="{{ edge['node']['publishedAt'] }}">{{ edge['node']['publishedAt'].split('T')[0] }}</time>
+<div class="container is-max-widescreen mt-5">
+    <div class="columns is-variable is-3">
+        {% for group_name, slugs in groups %}
+        <div class="column">
+            <section class="box" style="height: 100%;">
+                <h3 class="mb-4">{{ group_name }}</h3>
+                {% for slug in slugs %}
+                    {% for category, cat_articles in categories %}
+                        {% if category.slug == slug %}
+                            {% set latest = cat_articles|sort(attribute='date', reverse=True)|first %}
+                            <div class="block mb-4">
+                                <p class="mb-1">
+                                    <a class="has-text-weight-bold" href="{{ SITEURL }}/{{ category.url }}">{{ CATEGORY_DICT[slug]['name'] }}</a>
+                                    <span class="has-text-grey is-size-7">（{{ cat_articles|count }}）</span>
+                                </p>
+                                <p class="is-size-7">
+                                    <a class="has-text-grey" href="{{ SITEURL }}/{{ latest.url }}" title="{{ latest.title|striptags }}">{{ latest.title|striptags|truncate(26) }}</a>
+                                    <span class="has-text-grey-light">· {{ latest.locale_date }}</span>
+                                </p>
                             </div>
-                        </div>
-                    </div>
+                        {% endif %}
                     {% endfor %}
                 {% endfor %}
-                <p class="is-primary mt-3"><a href="{{ COMMENT_ALL_URL }}" title="所有评论">更多 ...</a></p>
-            </section>
-            {% endif %}
-
-            <section class="box">
-                <h3>专栏推荐（AFF）</h3>
-                <div class="mt-4">
-                    <p class="mb-4">
-                        <a class="is-size-6" href="https://xiaobot.net/p/ywkh?refer=20ca5446-77f3-4250-b173-511673f42818">壹苇可航</a>
-                        <span class="subtitle is-6">——L,.G. 的专栏</span>
-                    </p>
-                    <p class="mb-4">
-                        订阅它助你和谐、高效的生活。
-                        专栏主题在可持续的个人管理与身心健康系统，通过系统化思维看生活。
-                        愿一封封邮件带给订阅者提高生活品质的灵感。
-                    </p>
-                    <p class="mb-3">
-                        <span class="tag">读书</span> <span class="tag">新知</span> <span class="tag">生活禅</span> <time datetime="2024-3-28">2024-3-28</time>
-                    </p>
-                </div>
-            </section>
-
-            <section class="box">
-                <h3>专栏推荐（AFF）</h3>
-                <div class="mt-4">
-                    <p class="mb-4">
-                        <a class="is-size-6" href="https://xiaobot.net/p/2bfree?refer=20ca5446-77f3-4250-b173-511673f42818">破局之路</a>
-                        <span class="subtitle is-6">——欧雷的专栏</span>
-                    </p>
-                    <p class="mb-4">
-                        在可言说的范围内尽量用简单的语言详细地记述我是如何突破 35 周岁中年失业困境并实现自己理想生活方式的。
-                    </p>
-                    <p class="mb-3">
-                        <span class="tag">人生</span> <span class="tag">职业规划</span> <time datetime="2023-8-19">2023-8-19</time>
-                    </p>
-                </div>
-            </section>
-
-            <section class="box box-dxl">
-                <meta name="referrer" content="same-origin">
-                <img class='dxl js-modal-trigger' data-target="modal-image">
-                <script>
-                    document.addEventListener('DOMContentLoaded', () => {
-                        const d = new Date();
-                        const year = d.getFullYear();
-                        const month = (d.getMonth() + 1).toString().padStart(2, '0');
-                        const day = d.getDate().toString().padStart(2, '0');
-                        const $dxl = document.querySelector('.dxl');
-                        $dxl.src = `https://img.owspace.com/Public/uploads/Download/${year}/${month}${day}.jpg`;
-                        $dxl.onerror = function() {
-                            document.querySelector('.box-dxl').style.display = 'none';
-                        }
-                    });
-                </script>
-            </section>
-
-            <section class="box">
-                <h3>花园向导</h3>
-                <div class="is-size-67 mt-4" style="text-indent: 2em;">
-                    <p>看到<a href="https://maggieappleton.com/garden-history" target="_blank">数字花园</a>的历史，是说博客的倒叙时间线伤害了最初的互联网精神的初心，而按产品标准来发布内容是一种表演式写作，失去了探索内容的过程和内容自然生长的线索。我认同这个观点，我已在 <a href="https://kaffa.im/kaffaweb-plugin.html" target="_blank" >KaffaPod</a> 插件中加入此元数据的标注功能。基于此，网站内容分为笔记（发芽小苗）的和文章（灌木丛），相同主题的内容 URL 会唯一存在，我会在不断的更新并保留更新历史在文末。</p>
-                    <p>另一方面，我保留了发布内容倒叙时间线，但您依旧可以从菜单<a href="http://kaffa.im/pages/about-website.html">[关于][网站]</a>来进入开始了解本站内容。</p>
-                    <p>如果您有兴趣，可以把此处当成您邻居的花园，我正像个园丁一样，持续地时不时地修整和更新它。如果您暂时没兴趣，既然来到这里也不妨先<a
-                        href='javascript:(function addFav(title, url) {
-                            try { window.external.addFavorite(url, title); } catch(e) {
-                                try { window.sidebar.addPanel(title, url, ""); } catch(e) {
-                                    alert("您所使用的浏览器支持同时按键盘上的 CTRL 和 D 键进行收藏！");}}})("来杯咖啡！", "http://kaffa.im/");'
-                        >收藏</a>，等哪天想起来再来看看，因为，我正像个园丁一样，持续地时不时地修整和更新它，说不定哪天就对上您的胃口了。<p>
-                </div>
             </section>
         </div>
+        {% endfor %}
+    </div>
+</div>
 
-        <div class="column is-6">
-            {% for article in articles_page.object_list %}
-            <section class="box">
-                <div class="media">
-                    <div class="media-left">
-                        <figure class="image is-48x48">
-                            <img class="is-rounded" src="{{ AVATAR_URL }}" alt="avatar">
-                        </figure>
-                    </div>
-                    <div class="media-content">
-                        <address>
-                            {% for author in article.authors %}
-                            <span class="author_name">{{ author }}</span>
-                            {% endfor %}
-                        </address>
-                        <div class="block is-size-7">
-                            <time datetime="{{ article.date.isoformat() }}"> {{ article.locale_date }}</time>
-                            {{ CATEGORY_DICT[article.category]['moment'] }}
-                        </div>
-                    </div>
-                </div>
-                <div class="block is-size-6 mx-2 my-2">
-                    {{ article.summary }}
-                </div>
-                <div class="article_tri">
-                </div>
-                <article class="box">
-                    <h2 class="title is-6">
-                        <a href="{{ SITEURL }}/{{ article.url }}" rel="bookmark"
-                           title="「{{ article.title|striptags }}」的永久链接">{{ article.title }}</a>
-                    </h2>
-                    <div class="media">
-                        <div class="media-content">
-                            <div class="is-size-7">
-                                {% if article.subject is defined %}
-                                    {{ article.subject.brief|truncate }}
-                                {% elif article.brief %}
-                                <sup class="is-size-1 has-text-grey-light"
-                                     style="font-family: 'Times New Roman';
-                                            display: inline-block;
-                                            margin: -30px 0 -10px 0;"
-                                >“</sup>{{ article.brief }}
-                                {% endif %}
-                            </div>
-                        </div>
-                        {% if article.subject -%}
-                        <div class="media-right">
-                            <figure class="image" style="max-width: 96px">
-                                <img src="{{ article.subject.cover_relative_path|safe }}" alt="cover_image">
-                            </figure>
-                        </div>
-                        {%- elif article.image and not article.image.endswith('/hero.png') -%}
-                        <div class="media-right">
-                            <figure class="image" style="max-width: 96px">
-                                <img src="{{ article.image }}" alt="cover_image">
-                            </figure>
-                        </div>
-                        {%- endif %}
-                    </div>
-                </article>
-            </section>
-            {% endfor %}
-            {% if articles_page.has_other_pages() %}
-            {% include 'pagination.html' %}
-            {% endif %}
-        </div>
-
+<div class="container is-max-widescreen mt-5">
+    <div class="level mb-3">
+        <h3 class="mb-0">最新动态</h3>
+        <a class="is-size-7" href="{{ SITEURL }}/timeline.html">全部 →</a>
+    </div>
+    <div class="columns">
+        {% for article in articles[:4] %}
         <div class="column is-3">
-            <section class="box">
-                <h3 class="mb-3">目录</h3>
-                <ul>
-                    {% for sorted_category in CATEGORY_DICT.keys() %}
-                        {% for category, articles in categories %}
-                            {% if sorted_category==category %}
-                            <li><a href="{{ SITEURL }}/{{ category.url }}">{{ CATEGORY_DICT[category]['name'] }}</a> ({{ articles|count }})</li>
-                            {% endif %}
-                        {% endfor %}
-                    {% endfor %}
-                </ul>
-            </section>
+            <a href="{{ SITEURL }}/{{ article.url }}" style="color: inherit; display: block; height: 100%;">
+                <section class="box" style="height: 100%;">
+                    <div class="is-size-7 has-text-grey mb-2">
+                        <time datetime="{{ article.date.isoformat() }}">{{ article.locale_date }}</time>
+                        · {{ CATEGORY_DICT[article.category]['name'] }}
+                    </div>
+                    <p class="has-text-weight-bold mb-2">{{ article.title|striptags|truncate(28) }}</p>
+                    <div class="is-size-7">{{ article.summary|striptags|truncate(56) }}</div>
+                </section>
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
 
-            <section class="box">
-                <h3 class="mb-3">时空穿梭</h3>
-                <ul class="menu-list">
-                    <li>
-                        <a href="https://www.travellings.cn/go.html" target="_blank" rel="noopener" title="开往-友链接力">开往</a>
-                    </li>
-                </ul>
-            </section>
-
-            <section class="box">
+<div class="container is-max-widescreen mt-5">
+    <div class="columns is-variable is-3">
+        <div class="column is-8">
+            <section class="box" style="height: 100%;">
                 <h3 class="mb-3">标签</h3>
                 <div class="tags">
-                    {% for tag, articles in tags|sort_by_article_count %}
-                        {%- if loop.index <= 20 -%}
-                        <a class="tag" href="{{ SITEURL }}/{{ tag.url }}" title="{{ articles|count }}">{{ tag }}</a>
-                        {%- endif -%}
+                    {% for tag, tag_articles in tags|sort_by_article_count %}
+                    {% if loop.index <= 30 %}
+                    <a class="tag" href="{{ SITEURL }}/{{ tag.url }}" title="{{ tag_articles|count }}">{{ tag }}</a>
+                    {% endif %}
                     {% endfor %}
                 </div>
-                <p class="is-primary mt-3"><a href="{{ SITEURL }}tags.html" title="所有标签">更多 ...</a></p>
             </section>
-
-            <section class="box">
-                <h3 class="mb-3">动态小计</h3>
-                <p class="is-size-6 text-second">
-                    <i class="fa fa-sticky-note-o mx-3" aria-hidden="true"></i>
-                    记录 <strong>{{ ns.note_num }}</strong> 条笔记</p>
-                <p class="is-size-6 text-second">
-                    <i class="fa fa-file-text-o mx-3" aria-hidden="true"></i>创作
-                    <strong>{{ ns.article_num }}</strong> 篇文章</p>
-                <p class="is-size-6 text-second">
-                    <i class="fa fa-code mx-3" aria-hidden="true"></i>使用
-                    <strong>{{ ns.software_num }}</strong> 个软件</p>
-                <p class="is-size-6 text-second">
-                    <i class="fa fa-life-ring mx-3" aria-hidden="true"></i>汇报
-                    <strong>{{ ns.weekly_num }}</strong> 次周报</p>
-                <p class="is-size-6 text-second">
-                    <i class="fa fa-list mx-3" aria-hidden="true"></i>精选
-                    <strong>{{ ns.book_list_num }}</strong> 款书单</p>
-                <p class="is-size-6 text-second">
-                    <i class="fa fa-book mx-3" aria-hidden="true"></i>阅读
-                    <strong>{{ ns.book_num }}</strong> 本书籍</p>
-                <p class="is-size-6 text-second">
-                    <i class="fa fa-video-camera mx-3" aria-hidden="true"></i>观赏
-                    <strong>{{ ns.movie_num }}</strong> 部电影</p>
-                <p class="is-size-6 text-second">
-                    <i class="fa fa-music mx-3" aria-hidden="true"></i>收藏
-                    <strong>{{ ns.music_num }}</strong> 首音乐</p>
-                <p class="is-size-6 text-second">
-                    <i class="fa fa-asterisk mx-3" aria-hidden="true"></i>标记
-                    <strong>{{ ns.things_num }}</strong> 个物品</p>
-                <p class="is-size-6 text-second">
-                    <i class="fa fa-heart-o mx-3" aria-hidden="true"></i>添加
-                    <strong>{{ LINKS[0]['items']|length }}</strong> 条关注</p>
-                <p class="is-size-6 text-second">
-                    <i class="fa fa-user-o mx-3" aria-hidden="true"></i>新增
-                    <strong>{{ FRIENDS|length }}</strong> 条友链</p>
-            </section>
-
-            {% if FRIENDS|count > 0 %}
-            <section class="box">
-                <h3 class="mb-3">友链</h3>
-                <aside class="menu">
-                    <ul>
-                        {% for friend in FRIENDS %}
-                        <li class="mb-2">
-                            <a target="_blank" href="{{ friend.URL }}" title="{{ friend.Intro }}">
-                                <div class="card">
-                                    <div class="card-content">
-                                        <div class="media">
-                                            <div class="media-left">
-                                                <figure class="image is-48x48">
-                                                    <img src="{{ friend.Icon }}" alt="{{ friend.Name }}">
-                                                </figure>
-                                            </div>
-                                            <div class="media-content">
-                                                <p class="title is-6">{{ friend.Name }}</p>
-                                                <p class="subtitle is-7">{{ friend.Owner }}</p>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </a>
-                        </li>
-                        {% endfor %}
-                    </ul>
-                </aside>
-            </section>
-            {% endif %}
-
-            {% if LINKS|count > 0 %}
-            <section class="box">
-                <h3 class="mb-3">链接</h3>
-                {% for link in LINKS %}
-                <aside class="menu">
-                    <p class="menu-label">{{ link['group'] }}</p>
-                    <ul class="menu-list">
-                        {% for item in link['items'] %}
-                        <li><a target="_blank" href="{{ item[1] }}">{{ item[0] }}</a></li>
-                        {% endfor %}
-                    </ul>
-                </aside>
+        </div>
+        <div class="column">
+            <section class="box" style="height: 100%;">
+                <h3 class="mb-3">友邻</h3>
+                {% for friend in FRIENDS %}
+                <a class="is-size-7 has-text-grey mr-3" target="_blank" href="{{ friend.URL }}" title="{{ friend.Intro }}">{{ friend.Name }}</a>
                 {% endfor %}
             </section>
-            {% endif %}
-
         </div>
     </div>
 </div>

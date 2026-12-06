@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+{% block title %}{{ SITENAME|striptags }} - 统计{% endblock %}
+
+{% block content %}
+
+{% set total = articles|length %}
+{% set first_year = articles[-1].date.year %}
+{% set span = BUILD_NOW.year - first_year + 1 %}
+{% set this_year = articles|selectattr('date.year', 'equalto', BUILD_NOW.year)|list %}
+{% set this_month = this_year|selectattr('date.month', 'equalto', BUILD_NOW.month)|list %}
+{% set years = articles|groupby('date.year') %}
+{% set max_cat = categories|map('last')|map('length')|max %}
+{% set max_year = years|map('last')|map('length')|max %}
+
+<section class="hero" style="min-height: 200px; box-shadow: 0 1px 2px 0 rgba(0,0,0,0.22);">
+    <div class="hero-body py-6">
+        <p class="title is-4 has-text-centered is-italic author_name">统计</p>
+        <p class="is-size-6 has-text-centered has-text-grey">截至 {{ BUILD_NOW.strftime('%Y-%m-%d') }}，数据随每次构建更新</p>
+        <div class="has-text-centered mt-3">
+            <a class="is-size-7" href="{{ SITEURL }}/">← 返回门厅</a>
+        </div>
+    </div>
+</section>
+
+<div class="container is-max-widescreen mt-4">
+    <section class="box">
+        <div class="is-divider" data-content="北极星 · 内容存量与节奏"></div>
+        <nav class="level is-mobile mt-4">
+            <div class="level-item has-text-centered">
+                <div>
+                    <p class="heading">内容存量</p>
+                    <p class="title">{{ total }}</p>
+                </div>
+            </div>
+            <div class="level-item has-text-centered">
+                <div>
+                    <p class="heading">年更均量</p>
+                    <p class="title">{{ (total / span)|round(1) }}</p>
+                </div>
+            </div>
+            <div class="level-item has-text-centered">
+                <div>
+                    <p class="heading">{{ BUILD_NOW.year }} 年更新</p>
+                    <p class="title">{{ this_year|length }}</p>
+                </div>
+            </div>
+            <div class="level-item has-text-centered">
+                <div>
+                    <p class="heading">{{ BUILD_NOW.month }} 月更新</p>
+                    <p class="title">{{ this_month|length }}</p>
+                </div>
+            </div>
+        </nav>
+        <p class="is-size-7 has-text-grey has-text-centered mt-2">
+            内容自 {{ first_year }} 年积累至今，共 {{ span }} 个年度
+        </p>
+    </section>
+</div>
+
+<div class="container is-max-widescreen mt-4">
+    <div class="columns is-variable is-3">
+        <div class="column is-6">
+            <section class="box" style="height: 100%;">
+                <h3 class="mb-3">内容存量 · 分类</h3>
+                {% for slug, meta in CATEGORY_DICT.items() %}
+                {% for category, cat_articles in categories %}
+                {% if category.slug == slug %}
+                <div class="mb-2">
+                    <div class="level is-mobile mb-1">
+                        <a class="is-size-7" href="{{ SITEURL }}/{{ category.url }}">{{ meta.name }}</a>
+                        <span class="is-size-7 has-text-grey">{{ cat_articles|count }}</span>
+                    </div>
+                    <progress class="progress is-small" value="{{ cat_articles|count }}" max="{{ max_cat }}">{{ cat_articles|count }}</progress>
+                </div>
+                {% endif %}
+                {% endfor %}
+                {% endfor %}
+            </section>
+        </div>
+        <div class="column is-6">
+            <section class="box" style="height: 100%;">
+                <h3 class="mb-3">更新节奏 · 年度</h3>
+                {% for year, year_articles in years|reverse %}
+                <div class="mb-2">
+                    <div class="level is-mobile mb-1">
+                        <span class="is-size-7">{{ year }}</span>
+                        <span class="is-size-7 has-text-grey">{{ year_articles|length }}</span>
+                    </div>
+                    <progress class="progress is-small" value="{{ year_articles|length }}" max="{{ max_year }}">{{ year_articles|length }}</progress>
+                </div>
+                {% endfor %}
+            </section>
+        </div>
+    </div>
+</div>
+
+<div class="container is-max-widescreen mt-4">
+    <section class="box">
+        <h3 class="mb-3">花园资产</h3>
+        <nav class="level is-mobile">
+            <div class="level-item has-text-centered">
+                <div>
+                    <p class="heading">标签</p>
+                    <p class="title is-5">{{ tags|length }}</p>
+                </div>
+            </div>
+            <div class="level-item has-text-centered">
+                <div>
+                    <p class="heading">系列</p>
+                    <p class="title is-5">{{ SERIES|length }}</p>
+                </div>
+            </div>
+            <div class="level-item has-text-centered">
+                <div>
+                    <p class="heading">分类</p>
+                    <p class="title is-5">{{ categories|length }}</p>
+                </div>
+            </div>
+            <div class="level-item has-text-centered">
+                <div>
+                    <p class="heading">友邻</p>
+                    <p class="title is-5">{{ FRIENDS|length }}</p>
+                </div>
+            </div>
+            <div class="level-item has-text-centered">
+                <div>
+                    <p class="heading">项目</p>
+                    <p class="title is-5">{{ PROJECTS|count }}</p>
+                </div>
+            </div>
+            <div class="level-item has-text-centered">
+                <div>
+                    <p class="heading">关注</p>
+                    <p class="title is-5">{{ (LINKS[0]['items'] + LINKS[1]['items'])|length }}</p>
+                </div>
+            </div>
+        </nav>
+    </section>
+</div>
+{% endblock content %}

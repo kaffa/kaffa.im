@@ -596,3 +596,42 @@ section > h3 {
     }
 }
 /*!~ DARK MODE */
+
+/* 20261206 添加：页脚导航加高，作为站点导航的第三层 */
+footer.footer {
+    padding-top: 2.5rem;
+    padding-bottom: 1.5rem;
+}
+
+footer.footer .footer-nav {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+}
+
+footer.footer .footer-heading {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--c-text-60);
+    margin-bottom: 0.75rem;
+}
+
+footer.footer .footer-list li {
+    margin-bottom: 0.25rem;
+}
+
+/* 20261206 添加：避免友邻/收录等名字在词中间换行 */
+footer.footer .footer-nav a {
+    white-space: nowrap;
+}
+
+footer.footer .footer-tags a {
+    border-bottom: none !important;
+    margin-bottom: 0;
+}
+
+/* 20261206 添加：分类项「名称(数量)」整体不拆行 */
+footer.footer .footer-tags .footer-cat {
+    white-space: nowrap;
+    margin-right: 0.5rem;
+}

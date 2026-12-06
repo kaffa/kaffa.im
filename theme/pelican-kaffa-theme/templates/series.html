@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}{{ SITENAME|striptags }} - 系列{% endblock %}
+
+{% block content %}
+
+<section class="hero" style="min-height: 200px; box-shadow: 0 1px 2px 0 rgba(0,0,0,0.22);">
+    <div class="hero-body py-6">
+        <p class="title is-4 has-text-centered is-italic author_name">系列</p>
+        <p class="is-size-6 has-text-centered has-text-grey">人工策展的一组内容，按主题成册</p>
+        <div class="has-text-centered mt-3">
+            <a class="is-size-7" href="{{ SITEURL }}/">← 返回门厅</a>
+        </div>
+    </div>
+</section>
+
+<div class="container is-max-desktop mt-4">
+    <div class="columns">
+        <div class="column is-8 is-offset-2">
+            {% for item, series_articles in series_all %}
+            <section class="box">
+                <div class="level mb-2">
+                    <h2 class="title is-5 mb-0">{{ item.name }}<span class="is-size-7 has-text-grey-light ml-2">{{ series_articles|length }} 篇</span></h2>
+                </div>
+                <p class="is-size-7 has-text-grey mb-3">{{ item.intro }}</p>
+                {% for article in series_articles[:3] %}
+                <p class="is-size-7 mb-1">
+                    <a href="{{ SITEURL }}/{{ article.url }}">{{ article.title|striptags }}</a>
+                    <span class="has-text-grey-light">· {{ article.locale_date }}</span>
+                </p>
+                {% endfor %}
+                <div class="mt-3">
+                    <a class="is-size-7" href="{{ SITEURL }}/series/{{ item.slug }}.html">进入系列 →</a>
+                </div>
+            </section>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock content %}
